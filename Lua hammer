@@ -69,6 +69,108 @@ local plr = game.Players.LocalPlayer
 local char = plr.Character
 local mouse = plr:GetMouse()
 
+-- === PHẦN F3X TỰ ĐỘNG XÓA ĐẦU KHI CHIÊU ĐẬP TRÚNG ===
+local f3xBusy = false
+local f3xDebounce = {}
+
+local function getF3XToolAndEndpoint()
+	local tool, endpoint = nil, nil
+	local containers = {
+		char,
+		plr:FindFirstChild("Backpack"),
+		plr,
+		game:GetService("ReplicatedStorage"),
+		workspace
+	}
+	for _, root in ipairs(containers) do
+		if root then
+			for _, obj in ipairs(root:GetDescendants()) do
+				if obj.Name == "SyncAPI" and obj:FindFirstChild("ServerEndpoint") then
+					endpoint = obj.ServerEndpoint
+					local ancestorTool = obj:FindFirstAncestorOfClass("Tool")
+					if ancestorTool then
+						tool = ancestorTool
+						break
+					end
+				end
+			end
+		end
+		if endpoint then break end
+	end
+	if not tool then
+		for _, bag in ipairs({char, plr:FindFirstChild("Backpack")}) do
+			if bag then
+				for _, t in ipairs(bag:GetChildren()) do
+					if t:IsA("Tool") and (t.Name == "Công cụ xây" or string.find(string.lower(t.Name), "building") or string.find(string.lower(t.Name), "f3x")) then
+						tool = t
+						break
+					end
+				end
+			end
+		end
+	end
+	return tool, endpoint
+end
+
+local function f3xKillHead(targetChar)
+	if f3xBusy or not targetChar or targetChar == char or f3xDebounce[targetChar] then return end
+	local head = targetChar:FindFirstChild("Head")
+	if not head or not head:IsA("BasePart") then return end
+
+	local f3xTool, endpoint = getF3XToolAndEndpoint()
+	if not endpoint then return end
+
+	f3xBusy = true
+	f3xDebounce[targetChar] = true
+
+	task.spawn(function()
+		local hum = char and char:FindFirstChildOfClass("Humanoid")
+		local prevTool = nil
+		if char then
+			for _, item in ipairs(char:GetChildren()) do
+				if item:IsA("Tool") and item ~= f3xTool then
+					prevTool = item
+					break
+				end
+			end
+		end
+
+		-- Tự cầm F3X (Building Tools / Công cụ xây)
+		if hum and f3xTool and f3xTool.Parent ~= char then
+			pcall(function()
+				hum:EquipTool(f3xTool)
+			end)
+		end
+
+		-- Gửi lệnh Remove xóa đầu
+		pcall(function()
+			endpoint:InvokeServer("Remove", { head })
+		end)
+
+		task.wait(0.06)
+
+		-- Trả lại tool cũ nếu đang cầm
+		if hum and prevTool and prevTool.Parent and prevTool.Parent ~= char then
+			pcall(function()
+				hum:EquipTool(prevTool)
+			end)
+		end
+
+		f3xBusy = false
+		task.wait(0.35)
+		f3xDebounce[targetChar] = nil
+	end)
+end
+
+local function checkHammerHitTarget(hit)
+	if not hit or not hit.Parent then return end
+	local targetChar = hit:FindFirstAncestorOfClass("Model")
+	if targetChar and targetChar ~= char and targetChar:FindFirstChildOfClass("Humanoid") then
+		f3xKillHead(targetChar)
+	end
+end
+-- ======================================================
+
 local nk = char.Torso.Neck
 local nk0 = CFrame.new(0,1,0) * CFrame.Angles(-math.pi/2,0,math.pi)
 local ra,la = char["Right Arm"], char["Left Arm"]
@@ -296,7 +398,6 @@ end
 function DoDamage(hum,dmg)
         if hum.Health == 0 then return end
         local a,b = ypcall(function()
-                --hum:TakeDamage(dmg)
                 hum.Health = hum.Health - dmg
                 if not hum.Parent:FindFirstChild("Torso") then return end
                 local m = Instance.new("Model",workspace)
@@ -353,8 +454,6 @@ kdcon = mouse.KeyDown:connect(oc(function(k)
                 atdeb = true
                 idling = false
                 playSound(105374058,hamend,1,1)
-             ---   bg.cframe = char.Torso.CFrame * CFrame.Angles(math.rad(7),0,0)
-               -- ctween(nk,"C0",nk0 * CFrame.Angles(math.rad(-20),0,0),7,true)
                 ctween(rs,"C0",rs0*CFrame.new(-.7,0,-.7) * CFrame.Angles(math.rad(150),math.rad(0),math.rad(-90)),7)
                 ctween(ls,"C0",ls0*CFrame.new(.7,0,-.7) * CFrame.Angles(math.rad(160),math.rad(0),math.rad(30)),13,true)
                 ctween(nk,"C0",nk0 * CFrame.Angles(math.rad(-35),0,0),13,true)
@@ -370,6 +469,7 @@ kdcon = mouse.KeyDown:connect(oc(function(k)
                         end
                         local hum = hit.Parent:FindFirstChild("Humanoid")
                         if hum and not hum:IsDescendantOf(char) then
+                                checkHammerHitTarget(hit)
                                 DoDamage(hum,30)
                                 hum.PlatformStand = true
                                 wait(.6)
@@ -413,6 +513,7 @@ kdcon = mouse.KeyDown:connect(oc(function(k)
                         end
                         local hum = hit.Parent:FindFirstChild("Humanoid")
                         if hum and not hum:IsDescendantOf(char) then
+                                checkHammerHitTarget(hit)
                                 DoDamage(hum,30)
                                 hum.PlatformStand = true
                                 wait(.6)
@@ -456,6 +557,7 @@ kdcon = mouse.KeyDown:connect(oc(function(k)
                         end
                         local hum = hit.Parent:FindFirstChild("Humanoid")
                         if hum and not hum:IsDescendantOf(char) then
+                                checkHammerHitTarget(hit)
                                 DoDamage(hum,math.random(4,6))
                                 hum.Sit = true
                                 wait(2)
@@ -493,6 +595,7 @@ kdcon = mouse.KeyDown:connect(oc(function(k)
                                 end
                                 local hum = hit.Parent:FindFirstChild("Humanoid")
                                 if hum and not hum:IsDescendantOf(char) then
+                                        checkHammerHitTarget(hit)
                                         DoDamage(hum,10)
                                 end
                         end)
@@ -520,14 +623,13 @@ kdcon = mouse.KeyDown:connect(oc(function(k)
                                 end
                                 local hum = hit.Parent:FindFirstChild("Humanoid")
                                 if hum and not hum:IsDescendantOf(char) then
+                                        checkHammerHitTarget(hit)
                                         DoDamage(hum,5)
-                                        --thrustcon:disconnect()
                                         hum.Sit = true
                                         ctween(grip,"C0",grip0*CFrame.Angles(math.rad(30),0,0),5,true)
                                         if not ac then ac = playSound(92597296,hamend,1,1.15) end
                                         local tor = hum.Parent:FindFirstChild("Torso")
                                         if tor and not tor:FindFirstChild("torv") then
-                                                --tor.Velocity = bg.cframe.lookVector*30 + Vector3.new(0,100,0)
                                                 local torv = Instance.new("BodyVelocity",tor)
                                                 torv.maxForce = Vector3.new(1,1,1)*9e9
                                                 torv.P = 2000
@@ -563,7 +665,7 @@ kdcon = mouse.KeyDown:connect(oc(function(k)
                 atdeb = false
                 idling = true
                 
-        end -- 96626016, 92597296
+        end
         bg.cframe = CFrame.new(char.Torso.Position,char.Torso.Position+char.Torso.CFrame.lookVector*Vector3.new(1,0,1))
 end))
 
