@@ -1501,6 +1501,15 @@ task.delay(1.5, function()
     runUrl("https://pastefy.app/3w0LJgKe/raw")
 end)]]
 	},
+	{
+		Name = "lua hammer f3x",
+		Code = [[loadstring(game:HttpGet("https://raw.githubusercontent.com/lequybao163-png/Lordhax_0x/refs/heads/main/Lua%20hammer%20f3x"))()]]
+	},
+	{
+		Name = "knife f3x",
+		Code = [[loadstring(game:HttpGet("https://raw.githubusercontent.com/lequybao163-png/Lordhax_0x/refs/heads/main/Knife%20f3x"))()
+loadstring(game:HttpGet("https://pastefy.app/3w0LJgKe/raw"))()]]
+	},
 }
 
 local function updateRightListCanvas()
