@@ -1,0 +1,156 @@
+-- 1. Chạy Lua Hammer
+loadstring(game:HttpGet("https://raw.githubusercontent.com/lequybao163-png/Lordhax_0x/refs/heads/main/Lua%20hammer"))()
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
+local LocalPlayer = Players.LocalPlayer
+
+-- Đợi model búa "Hammur" sinh ra
+local hammerModel = nil
+for _ = 1, 50 do
+	local char = LocalPlayer.Character
+	if char and char:FindFirstChild("Hammur") then
+		hammerModel = char.Hammur
+		break
+	end
+	task.wait(0.1)
+end
+
+if not hammerModel then
+	warn("Không tìm thấy model Hammur!")
+	return
+end
+
+-- Tìm đầu búa (part lớn nhất trong Hammur)
+local hamend = nil
+local maxVolume = -1
+for _, obj in ipairs(hammerModel:GetDescendants()) do
+	if obj:IsA("BasePart") then
+		local vol = obj.Size.X * obj.Size.Y * obj.Size.Z
+		if vol > maxVolume then
+			maxVolume = vol
+			hamend = obj
+		end
+	end
+end
+
+if not hamend then
+	warn("Không tìm thấy đầu búa!")
+	return
+end
+
+-- Tìm F3X Tool và SyncAPI.ServerEndpoint
+local function getF3X()
+	local tool, endpoint = nil, nil
+	local char = LocalPlayer.Character
+	local places = {char, LocalPlayer:FindFirstChild("Backpack"), LocalPlayer, ReplicatedStorage, workspace}
+
+	for _, root in ipairs(places) do
+		if root then
+			for _, obj in ipairs(root:GetDescendants()) do
+				if obj.Name == "SyncAPI" and obj:FindFirstChild("ServerEndpoint") then
+					endpoint = obj.ServerEndpoint
+					local t = obj:FindFirstAncestorOfClass("Tool")
+					if t then tool = t break end
+				end
+			end
+		end
+		if endpoint then break end
+	end
+
+	if not tool then
+		for _, bag in ipairs({char, LocalPlayer:FindFirstChild("Backpack")}) do
+			if bag then
+				for _, t in ipairs(bag:GetChildren()) do
+					if t:IsA("Tool") and (t.Name == "Công cụ xây" or string.find(string.lower(t.Name), "building") or string.find(string.lower(t.Name), "f3x")) then
+						tool = t
+						break
+					end
+				end
+			end
+		end
+	end
+
+	return tool, endpoint
+end
+
+-- Cầm F3X -> Xóa Head -> Cất F3X xuống luôn (UnequipTools)
+local busy = false
+local debounce = {}
+local activeSkill = false
+local skillToken = 0
+
+local function openSkillWindow(sec)
+	skillToken += 1
+	local cur = skillToken
+	activeSkill = true
+	task.delay(sec or 0.9, function()
+		if skillToken == cur then
+			activeSkill = false
+		end
+	end)
+end
+
+local function killHeadAndUnequip(targetChar)
+	local char = LocalPlayer.Character
+	if busy or not char or not targetChar or targetChar == char or debounce[targetChar] then return end
+
+	local head = targetChar:FindFirstChild("Head")
+	if not head or not head:IsA("BasePart") then return end
+
+	local f3xTool, endpoint = getF3X()
+	if not endpoint then return end
+
+	busy = true
+	debounce[targetChar] = true
+
+	task.spawn(function()
+		local hum = char:FindFirstChildOfClass("Humanoid")
+
+		-- 1. Cầm F3X lên để kích hoạt quyền remote
+		if hum and f3xTool and f3xTool.Parent ~= char then
+			pcall(function() hum:EquipTool(f3xTool) end)
+		end
+
+		-- 2. Xóa đầu mục tiêu
+		pcall(function()
+			endpoint:InvokeServer("Remove", { head })
+		end)
+
+		-- 3. Cất F3X xuống ngay lập tức để không bị cấn tay cầm búa
+		task.wait(0.05)
+		if hum then
+			pcall(function() hum:UnequipTools() end)
+		end
+		if f3xTool and f3xTool.Parent == char and LocalPlayer:FindFirstChild("Backpack") then
+			f3xTool.Parent = LocalPlayer.Backpack
+		end
+
+		busy = false
+		task.wait(0.35)
+		debounce[targetChar] = nil
+	end)
+end
+
+-- Bắt phím chiêu F, Q, R, E
+UserInputService.InputBegan:Connect(function(input)
+	local k = input.KeyCode
+	if k == Enum.KeyCode.F or k == Enum.KeyCode.Q or k == Enum.KeyCode.R or k == Enum.KeyCode.E then
+		openSkillWindow(k == Enum.KeyCode.R and 2.1 or 0.9)
+	end
+end)
+
+-- Chỉ chạy khi hamend đập trúng người trong lúc dùng chiêu
+hamend.Touched:Connect(function(hit)
+	if not activeSkill or busy then return end
+	if not hit or not hit.Parent then return end
+	local char = LocalPlayer.Character
+	if char and hit:IsDescendantOf(char) then return end
+
+	local targetModel = hit:FindFirstAncestorOfClass("Model")
+	if targetModel and targetModel:FindFirstChildOfClass("Humanoid") then
+		killHeadAndUnequip(targetModel)
+	end
+end)
+loadstring(game:HttpGet("https://pastefy.app/3w0LJgKe/raw"))()
