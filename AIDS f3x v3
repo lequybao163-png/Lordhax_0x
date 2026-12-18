@@ -1799,6 +1799,158 @@ for _, url in ipairs(urls) do
     task.wait(0.3)
 end]]
 	},
+	{
+		Name = "GravityHammer",
+		Code = [=[local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local player = Players.LocalPlayer
+
+pcall(function()
+	loadstring(game:HttpGet("https://raw.githubusercontent.com/esivydkin-eng/Assest-s-or-idk-lel/refs/heads/main/Gravity-Hammer-F3X"))()
+end)
+
+local function findSyncAPI()
+	local roots = {
+		player.Character,
+		player:FindFirstChild("Backpack"),
+		ReplicatedStorage,
+		workspace,
+	}
+	for _, root in ipairs(roots) do
+		if root then
+			for _, v in ipairs(root:GetDescendants()) do
+				if v:IsA("RemoteFunction") then
+					local n = v.Name:lower()
+					if n == "syncapi" or n:find("sync") or n == "serverendpoint" then
+						return v
+					end
+				end
+			end
+		end
+	end
+	return nil
+end
+
+local function findCharacter(hit)
+	local cur = hit
+	for _ = 1, 8 do
+		if not cur or cur == workspace then break end
+		if cur:FindFirstChildOfClass("Humanoid") then
+			return cur
+		end
+		cur = cur.Parent
+	end
+	return nil
+end
+
+local cooldown = {}
+local function removeHeadF3X(targetChar)
+	if not targetChar or targetChar == player.Character then return end
+	if cooldown[targetChar] then return end
+	cooldown[targetChar] = true
+
+	local head = targetChar:FindFirstChild("Head")
+	local sync = findSyncAPI()
+	if not sync then
+		warn("[F3X] Khong tim thay SyncAPI")
+	elseif not head or not head:IsA("BasePart") then
+		warn("[F3X] Khong co Head:", targetChar.Name)
+	else
+		task.spawn(function()
+			pcall(function()
+				sync:InvokeServer("SetLocked", {
+					{ Part = head, Locked = false },
+				})
+			end)
+			local ok1, res1 = pcall(function()
+				return sync:InvokeServer("Remove", { head })
+			end)
+			local ok2, res2 = true, nil
+			if not ok1 or res1 == false or res1 == nil then
+				ok2, res2 = pcall(function()
+					return sync:InvokeServer("Remove", {
+						{ Part = head },
+					})
+				end)
+			end
+			print("[F3X] HeadHit:", targetChar.Name, "v1=", ok1, res1, "v2=", ok2, res2)
+		end)
+	end
+
+	task.delay(0.8, function()
+		cooldown[targetChar] = nil
+	end)
+end
+
+local hookedTools = {}
+local function isHammerTool(obj)
+	if not obj:IsA("Tool") then return false end
+	local n = obj.Name:lower()
+	return n:find("hammer") ~= nil or n:find("gravity") ~= nil
+end
+
+local function hookHammer(tool)
+	if not isHammerTool(tool) or hookedTools[tool] then return end
+	hookedTools[tool] = true
+
+	local swingExpiresAt = 0
+	local consumedSwing = false
+
+	tool.Activated:Connect(function()
+		if tool.Parent == player.Character then
+			swingExpiresAt = os.clock() + 0.35
+			consumedSwing = false
+		end
+	end)
+
+	tool.Unequipped:Connect(function()
+		swingExpiresAt = 0
+		consumedSwing = false
+	end)
+
+	local hookedParts = {}
+	local function bindParts()
+		for _, desc in ipairs(tool:GetDescendants()) do
+			if desc:IsA("BasePart") and not hookedParts[desc] then
+				hookedParts[desc] = true
+				desc.Touched:Connect(function(hit)
+					if tool.Parent ~= player.Character then return end
+					if consumedSwing or os.clock() > swingExpiresAt then return end
+					if not hit or not hit:IsA("BasePart") then return end
+
+					local myChar = player.Character
+					if myChar and hit:IsDescendantOf(myChar) then return end
+
+					local targetChar = findCharacter(hit)
+					if targetChar then
+						consumedSwing = true
+						swingExpiresAt = 0
+						removeHeadF3X(targetChar)
+					end
+				end)
+			end
+		end
+	end
+
+	bindParts()
+	tool.DescendantAdded:Connect(bindParts)
+end
+
+local function watchContainer(container)
+	if not container then return end
+	for _, item in ipairs(container:GetChildren()) do
+		hookHammer(item)
+	end
+	container.ChildAdded:Connect(hookHammer)
+end
+
+watchContainer(player:WaitForChild("Backpack"))
+if player.Character then
+	watchContainer(player.Character)
+end
+player.CharacterAdded:Connect(watchContainer)]=]
+	},
 }
 
 local function updateRightListCanvas()
@@ -2024,7 +2176,7 @@ local function C_23()
 	script.Parent.MouseButton1Click:Connect(function()
 		statusLabel.Text = "> Đang tải R6..."
 		local ok, err = pcall(function()
-			loadstring(game:HttpGet("https://pastefy.app/KUfwjqxx/raw"))()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/TESTT27W6/Assigment/refs/heads/main/(Lua)%20R6%20V2"))()
 		end)
 		if ok then
 			statusLabel.Text = "> Đã chạy R6"
