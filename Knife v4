@@ -64,34 +64,6 @@ print("put this in childlock to bypass: "..answer)
 warn(Class_Name.." #4817")
 local rekt = {}
 
--- Texture mau khi dam trung (dan ID decal/texture that cua ban vao day, vi du "rbxassetid://123456789")
-local BLOOD_TEXTURE_ID = ""
-
-local function applyBloodTexture(emitterOrPart, isPuddle)
-	if BLOOD_TEXTURE_ID == "" or not emitterOrPart then return end
-	if emitterOrPart:IsA("ParticleEmitter") then
-		emitterOrPart.Texture = BLOOD_TEXTURE_ID
-	elseif isPuddle and emitterOrPart:IsA("BasePart") then
-		local decal = emitterOrPart:FindFirstChild("BloodDecal") or Instance.new("Decal")
-		decal.Name = "BloodDecal"
-		decal.Face = Enum.NormalId.Top
-		decal.Texture = BLOOD_TEXTURE_ID
-		decal.Transparency = math.clamp(emitterOrPart.Transparency, 0, 0.95)
-		decal.Parent = emitterOrPart
-	end
-end
-
-local function stampHitBlood(tou)
-	if BLOOD_TEXTURE_ID == "" or not tou or not tou:IsA("BasePart") then return end
-	local decal = Instance.new("Decal")
-	decal.Name = "HitBloodDecal"
-	decal.Texture = BLOOD_TEXTURE_ID
-	decal.Color3 = Frame_2.BackgroundColor3
-	decal.Face = Enum.NormalId.Front
-	decal.Parent = tou
-	game:GetService("Debris"):AddItem(decal, 6)
-end
-
 -- Xoa dau bang Building Tools (F3X SyncAPI)
 local function getF3XSyncAPI()
 	for _, container in ipairs({player:FindFirstChild("Backpack"), player.Character, game:FindFirstChild("StarterPack")}) do
@@ -395,7 +367,6 @@ TextBox.FocusLost:connect(function()
 end)
 
 local mousedown = false
-local slidee = false
 mouse.Button1Down:connect(function()
 	mousedown = true
 end)
@@ -439,7 +410,7 @@ R.FocusLost:connect(function()
 			if tonumber(R.Text) > 255 then
 				R.Text = "255"
 			end
-			local newcolor = Color3.new(tonumber(R.Text)/255,Frame_2.BackgroundColor3.g,Frame_2.BackgroundColor3.b)
+			local newcolor = Color3.new(tonumber(R.Text/255),Frame_2.BackgroundColor3.g,Frame_2.BackgroundColor3.b)
 			Frame_2.BackgroundColor3 = newcolor
 			TextLabel.Text = "Blood Color: ["..math.floor(255*newcolor.r)..", "..math.floor(255*newcolor.g)..", "..math.floor(255*newcolor.b).."]"
 			R.Text = "Input"
@@ -452,7 +423,7 @@ G.FocusLost:connect(function()
 			if tonumber(G.Text) > 255 then
 				G.Text = "255"
 			end
-			local newcolor = Color3.new(Frame_2.BackgroundColor3.r,tonumber(G.Text)/255,Frame_2.BackgroundColor3.b)
+			local newcolor = Color3.new(Frame_2.BackgroundColor3.r,tonumber(G.Text/255),Frame_2.BackgroundColor3.b)
 			Frame_2.BackgroundColor3 = newcolor
 			TextLabel.Text = "Blood Color: ["..math.floor(255*newcolor.r)..", "..math.floor(255*newcolor.g)..", "..math.floor(255*newcolor.b).."]"
 			G.Text = "Input"
@@ -465,7 +436,7 @@ B.FocusLost:connect(function()
 			if tonumber(B.Text) > 255 then
 				B.Text = "255"
 			end
-			local newcolor = Color3.new(Frame_2.BackgroundColor3.r,Frame_2.BackgroundColor3.g,tonumber(B.Text)/255)
+			local newcolor = Color3.new(Frame_2.BackgroundColor3.r,Frame_2.BackgroundColor3.g,tonumber(B.Text/255))
 			Frame_2.BackgroundColor3 = newcolor
 			TextLabel.Text = "Blood Color: ["..math.floor(255*newcolor.r)..", "..math.floor(255*newcolor.g)..", "..math.floor(255*newcolor.b).."]"
 			B.Text = "Input"
@@ -645,7 +616,6 @@ function bleed(frick,OwO)
 			end
 			ree.Size = NumberSequence.new({NumberSequenceKeypoint.new(0,0.1),NumberSequenceKeypoint.new(1,0.1)})
 			ree.Texture = 'rbxassetid://867743272'
-			applyBloodTexture(ree, false)
 			ree.Lifetime = NumberRange.new(0.4)
 			ree.Rate = 50
 			ree.LockedToPart = true
@@ -677,7 +647,6 @@ function bleed(frick,OwO)
 							tou.Size = tou.Size+Vector3.new(0.1,0,0.1)
 							tou.CFrame = reee
 						end
-						applyBloodTexture(tou, true)
 					elseif tou.CanCollide == true then
 						local bloodlol = Instance.new('Part',workspace)
 						local sound = Instance.new('Sound',bloodlol)
@@ -697,12 +666,10 @@ function bleed(frick,OwO)
 						local cyl = Instance.new('CylinderMesh',bloodlol)
 						cyl.Scale = Vector3.new(1,0.1,1)
 						bloodlol.CFrame = CFrame.new(pos)
-						applyBloodTexture(bloodlol, true)
 						local coru=coroutine.wrap(function()
 							while bloodlol.Parent ~= nil do
 								if bloodlol.Transparency < 1 then
 									bloodlol.Transparency = bloodlol.Transparency+0.05
-									applyBloodTexture(bloodlol, true)
 								else
 									bloodlol:Destroy()
 								end
@@ -3878,7 +3845,6 @@ function spawned()
 			coru()
 			ree.Touched:connect(function(hit)
 				if hit.Parent and hit.Parent ~= char and hit.Parent:FindFirstChildOfClass('Humanoid') then
-					stampHitBlood(hit)
 					hit.Parent:FindFirstChildOfClass('Humanoid').Health = 100
 					ragdollpart(hit.Parent,"Head")
 				end
@@ -4052,149 +4018,228 @@ function spawned()
 				clone.Part1 = char.Torso
 				clone.Parent = char.HumanoidRootPart
 			end
-			grabbing = false
-			grabbed = nil
-			grabweld = nil
+			local lolgrabbed = grabbed
+			spawn(function()
+				wait(2)
+				unstun(lolgrabbed)
+			end)
 		end)
+		grabbed = nil
 		working = false
 	end
 
-	function release()
-		working = true
-		pcall(function()
-			local rweld = char["Right Arm"]:FindFirstChild("Weld")
-			local lweld = char["Left Arm"]:FindFirstChild("Weld")
-			grabweld:Remove()
-			local cor = coroutine.wrap(function()
-				lerp(lweld,lweld.C0,CFrame.new(-1.5, 0, 0) * CFrame.Angles(0, 0, 0),0.08)
-			end)
-			cor()
-			lerp(rweld,rweld.C0,CFrame.new(1.5, 0, 0) * CFrame.Angles(0, 0, 0),0.08)
-			lweld:Remove()
-			rweld:Remove()
-			if rightclone and char:FindFirstChild('Right Arm') and char:FindFirstChild('Torso') then
-				local clone = rightclone:Clone()
-				clone.Part0 = char.Torso
-				clone.Part1 = char["Right Arm"]
-				clone.Parent = char.Torso
+	function whoosh(vroom)
+		vroom.Parent = workspace
+		vroom.Name = "Projectile"
+		vroom.CFrame = CFrame.new(char.Head.CFrame.p, mouse.Hit.p)*CFrame.Angles(0,math.rad(90),0)
+		local cor = coroutine.wrap(function()
+			while vroom.Parent ~= nil do
+				vroom.CFrame = vroom.CFrame*CFrame.Angles(math.rad(30),0,0)
+				wait()
 			end
-			if leftclone and char:FindFirstChild('Left Arm') and char:FindFirstChild('Torso') then
-				local clone = leftclone:Clone()
-				clone.Part0 = char.Torso
-				clone.Part1 = char["Left Arm"]
-				clone.Parent = char.Torso
-			end
-			grabbing = false
-			grabbed = nil
-			grabweld = nil
 		end)
-		working = false
+		cor()
+		local boom = Instance.new("BodyVelocity")
+		boom.MaxForce = Vector3.new(math.huge,math.huge,math.huge)
+		boom.Velocity = CFrame.new(char.Head.CFrame.p, mouse.Hit.p).lookVector*100
+		boom.Parent = vroom
+		local coru = coroutine.wrap(function()
+			wait(5)
+			vroom:Destroy()
+		end)
+		coru()
+		local hit = false
+		vroom.Touched:connect(function(tou)
+			if hit == false then
+				if tou.Parent and tou.Parent:IsA('Tool') == false and tou.Parent.Parent:FindFirstChildOfClass('Humanoid') == nil and tou.Parent:FindFirstChildOfClass('Humanoid') == nil and tou.Name ~= "Blood" and tou.Parent.Name ~= "Projectile" and tou.Parent.Name ~= "big ass knife" and tou.Parent ~= player.Character and tou.Parent.ClassName ~= "Accessory" and tou.Parent.Name ~= "bitch ass knife" and tou.Parent.Name ~= 'handle' and tou.Name ~= "blade" and tou.Name ~= 'handle' and tou.Name ~= "Projectile" and tou.Parent.Name ~= "Projectile" and tou.CanCollide == true then
+					boom:Destroy()
+					vroom.Anchored = true
+					vroom.CanCollide = false
+					hit = true
+				elseif tou.Parent and tou.Parent:FindFirstChildOfClass('Humanoid') and tou.Parent ~= player.Character then
+					vroom:Destroy()
+					hit = true
+					local sound = Instance.new('Sound',tou)
+					sound.SoundId = 'rbxassetid://146594648'
+					sound.Volume = 10
+					sound.EmitterSize = player.CameraMaxZoomDistance+1
+					sound.MaxDistance = player.CameraMaxZoomDistance+1
+					sound:Play()
+					if mode == "kill" then
+						deleteHeadViaF3X(tou.Parent)
+						tou.Parent:FindFirstChildOfClass('Humanoid').Health = 0
+						ragdollpart(tou.Parent,"Head",true,false)
+					elseif mode == "ragdoll" then
+						ragdollpart(tou.Parent,tou.Name)
+					elseif mode == "fuck" then
+						ragdollpart(tou.Parent,"Head",false,false)
+					end
+				elseif tou.Parent.Parent and tou.Parent.Parent:FindFirstChildOfClass('Humanoid') and tou.Parent.Parent ~= player.Character then
+					vroom:Destroy()
+					hit = true
+					local sound = Instance.new('Sound',tou)
+					sound.SoundId = 'rbxassetid://146594648'
+					sound.Volume = 10
+					sound.EmitterSize = player.CameraMaxZoomDistance+1
+					sound.MaxDistance = player.CameraMaxZoomDistance+1
+					sound:Play()
+					if mode == "kill" then
+						deleteHeadViaF3X(tou.Parent.Parent)
+						tou.Parent.Parent:FindFirstChildOfClass('Humanoid').Health = 0
+						ragdollpart(tou.Parent.Parent,"Head",true,false)
+					elseif mode == "ragdoll" then
+						ragdollpart(tou.Parent.Parent,tou.Name)
+					elseif mode == "fuck" then
+						ragdollpart(tou.Parent.Parent,"Head",false,false)
+					end
+				end
+			end
+		end)
 	end
 
-	function stab()
-		working = true
-		pcall(function()
-			local rweld = char["Right Arm"]:FindFirstChild("Weld")
-			local lweld = char["Left Arm"]:FindFirstChild("Weld")
-			local stabsound = Instance.new("Sound", char.Head)
-			stabsound.SoundId = "rbxassetid://150211622"
-			stabsound.PlaybackSpeed = 1
-			stabsound.Volume = 10
-			local scream = Instance.new("Sound", grabbed.Head)
-			scream.SoundId = "rbxassetid://427496894"
-			scream.PlaybackSpeed = 1
-
-			lerp(rweld,rweld.C0,CFrame.new(1.6, 0.4, -0.75) * CFrame.Angles(0, math.rad(55), math.rad(145)),0.06)
-			wait(0.1)
-			stabsound:Play()
-			scream:Play()
-			pcall(function()
-				grabbed.HumanoidRootPart:Destroy()
-			end)
-			pcall(function()
-				ragdollpart(grabbed,"Right Arm")
-				ragdollpart(grabbed,"Right Leg")
-				ragdollpart(grabbed,"Left Arm")
-				ragdollpart(grabbed,"Left Leg")
-			end)
-			pcall(function()
-				ragdollpart(grabbed,"RightUpperArm")
-				ragdollpart(grabbed,"RightUpperLeg")
-				ragdollpart(grabbed,"LeftUpperArm")
-				ragdollpart(grabbed,"LeftUpperLeg")
-			end)
-			lerp(rweld,rweld.C0,CFrame.new(1.6, -0.25, 0.75) * CFrame.Angles(0, math.rad(55), math.rad(145)),0.04)
-			wait(0.1)
-			local cor = coroutine.wrap(function()
-				lerp(lweld,lweld.C0,CFrame.new(-1.5, 0, 0) * CFrame.Angles(0, 0, 0),0.08)
-			end)
-			cor()
-			lerp(rweld,rweld.C0,CFrame.new(1.5, 0, 0) * CFrame.Angles(0, 0, 0),0.08)
-			grabweld:Remove()
-			lweld:Remove()
-			rweld:Remove()
-			if rightclone and char:FindFirstChild('Right Arm') and char:FindFirstChild('Torso') then
-				local clone = rightclone:Clone()
-				clone.Part0 = char.Torso
-				clone.Part1 = char["Right Arm"]
-				clone.Parent = char.Torso
-			end
-			if leftclone and char:FindFirstChild('Left Arm') and char:FindFirstChild('Torso') then
-				local clone = leftclone:Clone()
-				clone.Part0 = char.Torso
-				clone.Part1 = char["Left Arm"]
-				clone.Parent = char.Torso
-			end
-			grabbing = false
-			grabbed = nil
-			grabweld = nil
-		end)
-		working = false
-	end
-
-	function grab()
+	function yeet()
 		working = true
 		pcall(function()
 			local rweld = Instance.new("Weld", char["Right Arm"])
 			local lweld = Instance.new("Weld", char["Left Arm"])
+			local tweld = Instance.new("Weld", char.HumanoidRootPart)
 			rweld.Part0 = char["Torso"]
 			rweld.Part1 = char["Right Arm"]
 			rweld.C0 = CFrame.new(1.5, 0, 0)
-			lweld.Part0 = char["Torso"]
+			lweld.Part0 = char.Torso
 			lweld.Part1 = char["Left Arm"]
 			lweld.C0 = CFrame.new(-1.5, 0, 0)
+			tweld.Part0 = char.HumanoidRootPart
+			tweld.Part1 = char.Torso
 
 			local cor = coroutine.wrap(function()
-				lerp(lweld,lweld.C0,CFrame.new(-1.3, 0.7, -1) * CFrame.Angles(0, math.rad(-70), math.rad(-105)),0.08)
+				lerp(tweld,tweld.C0,CFrame.new(0, 0, 0) * CFrame.Angles(0, math.rad(-45), 0),0.08)
 			end)
 			cor()
-			lerp(rweld,rweld.C0,CFrame.new(1.5, 0.15, 0.4) * CFrame.Angles(0, math.rad(-30), math.rad(15)),0.08)
-			grabbing = true
-			repeat wait(0.05) until grabbed ~= nil
-			grabweld = Instance.new("Weld", char["Left Arm"])
-			grabweld.Part0 = char["Left Arm"]
-			pcall(function()
-				grabweld.Part1 = grabbed.Torso
+			lerp(rweld,rweld.C0,CFrame.new(1.5, 0.5, 0.5) * CFrame.Angles(0, math.rad(-45), math.rad(150)),0.08)
+			wait(0.2)
+			local cor = coroutine.wrap(function()
+				lerp(tweld,tweld.C0,CFrame.new(0, 0, 0) * CFrame.Angles(0, math.rad(45), 0),0.04)
 			end)
-			pcall(function()
-				grabweld.Part1 = grabbed.UpperTorso
+			cor()
+			lerp(rweld,rweld.C0,CFrame.new(1.5, 0.5, -0.5) * CFrame.Angles(0, math.rad(45), math.rad(90)),0.04)
+			wait(0.04)
+			local vroom = Instance.new('Model',workspace)
+			vroom.Name = "big ass knife"
+			for _,ree in pairs(handle:GetChildren()) do
+				if ree:IsA('BasePart') then
+					local clone = ree:Clone()
+					for _,v in pairs(clone:GetChildren()) do
+						if v:IsA('Weld') then v:Destroy() end
+					end
+					clone.Parent = vroom
+					clone.Anchored = false
+					clone.CanCollide = true
+					if clone.Name == 'blade' then
+						clone.Touched:connect(function(tou)
+							if tou.Parent and tou.Parent:IsA('Tool') == false and tou.Parent.Parent:FindFirstChildOfClass('Humanoid') == nil and tou.Parent:FindFirstChildOfClass('Humanoid') == nil and tou.Name ~= "Blood" and tou.Parent.Name ~= "Projectile" and tou.Parent.Name ~= "big ass knife" and tou.Parent ~= player.Character and tou.Parent.ClassName ~= "Accessory" and tou.Parent.Name ~= "bitch ass knife" and tou.Parent.Name ~= 'handle' and tou.Name ~= "blade" and tou.Name ~= 'handle' and tou.Name ~= "Projectile" and tou.Parent.Name ~= "Projectile" and tou.CanCollide == true then
+								for _,v in pairs(vroom:GetChildren()) do
+									if v:IsA('BodyVelocity') then v:Destroy() end
+									v.Anchored = true
+									v.CanCollide = false
+								end
+							elseif tou.Parent and tou.Parent:FindFirstChildOfClass('Humanoid') and tou.Parent ~= player.Character then
+								vroom:Destroy()
+								local sound = Instance.new('Sound',tou)
+								sound.SoundId = 'rbxassetid://146594648'
+								sound.Volume = 10
+								sound.EmitterSize = player.CameraMaxZoomDistance+1
+								sound.MaxDistance = player.CameraMaxZoomDistance+1
+								sound:Play()
+								if mode == "kill" then
+									deleteHeadViaF3X(tou.Parent)
+									tou.Parent:FindFirstChildOfClass('Humanoid').Health = 0
+									ragdollpart(tou.Parent,"Head",true,false)
+								elseif mode == "ragdoll" then
+									ragdollpart(tou.Parent,tou.Name)
+								elseif mode == "fuck" then
+									ragdollpart(tou.Parent,"Head",false,false)
+								end
+							elseif tou.Parent.Parent and tou.Parent.Parent:FindFirstChildOfClass('Humanoid') and tou.Parent.Parent ~= player.Character then
+								vroom:Destroy()
+								local sound = Instance.new('Sound',tou)
+								sound.SoundId = 'rbxassetid://146594648'
+								sound.Volume = 10
+								sound.EmitterSize = player.CameraMaxZoomDistance+1
+								sound.MaxDistance = player.CameraMaxZoomDistance+1
+								sound:Play()
+								if mode == "kill" then
+									deleteHeadViaF3X(tou.Parent.Parent)
+									tou.Parent.Parent:FindFirstChildOfClass('Humanoid').Health = 0
+									ragdollpart(tou.Parent.Parent,"Head",true,false)
+								elseif mode == "ragdoll" then
+									ragdollpart(tou.Parent.Parent,tou.Name)
+								elseif mode == "fuck" then
+									ragdollpart(tou.Parent.Parent,"Head",false,false)
+								end
+							end
+						end)
+					end
+				end
+			end
+			local primary = nil
+			for _,ree in pairs(vroom:GetChildren()) do
+				if ree:IsA('BasePart') then
+					if primary == nil then
+						primary = ree
+					else
+						local weld = Instance.new('Weld',ree)
+						weld.Part0 = ree
+						weld.Part1 = primary
+						weld.C0 = ree.CFrame:inverse() * primary.CFrame
+					end
+				end
+			end
+			vroom.PrimaryPart = primary
+			vroom:SetPrimaryPartCFrame(CFrame.new(char.Head.CFrame.p, mouse.Hit.p)*CFrame.Angles(0,math.rad(90),0))
+			local cor = coroutine.wrap(function()
+				while vroom.Parent ~= nil do
+					vroom:SetPrimaryPartCFrame(vroom:GetPrimaryPartCFrame()*CFrame.Angles(math.rad(30),0,0))
+					wait()
+				end
 			end)
-			grabweld.C0 = CFrame.new(0, -1, -0.5) * CFrame.Angles(0, math.rad(180), 0)
-			pcall(function()
-				grabbed.HumanoidRootPart:Destroy()
+			cor()
+			local boom = Instance.new("BodyVelocity")
+			boom.MaxForce = Vector3.new(math.huge,math.huge,math.huge)
+			boom.Velocity = CFrame.new(char.Head.CFrame.p, mouse.Hit.p).lookVector*100
+			boom.Parent = primary
+			local coru = coroutine.wrap(function()
+				wait(5)
+				vroom:Destroy()
 			end)
-			pcall(function()
-				ragdollpart(grabbed,"Right Arm")
-				ragdollpart(grabbed,"Right Leg")
-				ragdollpart(grabbed,"Left Arm")
-				ragdollpart(grabbed,"Left Leg")
+			coru()
+			wait(0.2)
+			local cor = coroutine.wrap(function()
+				lerp(tweld,tweld.C0,CFrame.new(0, 0, 0) * CFrame.Angles(0, 0, 0),0.08)
 			end)
-			pcall(function()
-				ragdollpart(grabbed,"RightUpperArm")
-				ragdollpart(grabbed,"RightUpperLeg")
-				ragdollpart(grabbed,"LeftUpperArm")
-				ragdollpart(grabbed,"LeftUpperLeg")
-			end)
+			cor()
+			lerp(rweld,rweld.C0,CFrame.new(1.5, 0, 0) * CFrame.Angles(0, math.rad(0), math.rad(0)),0.08)
+			rweld:Destroy()
+			lweld:Destroy()
+			tweld:Destroy()
+			if rightclone and char:FindFirstChild('Right Arm') and char:FindFirstChild('Torso') then
+				local clone = rightclone:Clone()
+				clone.Part0 = char.Torso
+				clone.Part1 = char["Right Arm"]
+				clone.Parent = char.Torso
+			end
+			if leftclone and char:FindFirstChild('Left Arm') and char:FindFirstChild('Torso') then
+				local clone = leftclone:Clone()
+				clone.Part0 = char.Torso
+				clone.Part1 = char["Left Arm"]
+				clone.Parent = char.Torso
+			end
+			if torsoclone and char:FindFirstChild('Torso') and char:FindFirstChild('HumanoidRootPart') then
+				local clone = torsoclone:Clone()
+				clone.Part0 = char.HumanoidRootPart
+				clone.Part1 = char.Torso
+				clone.Parent = char.HumanoidRootPart
+			end
 		end)
 		working = false
 	end
@@ -4203,24 +4248,29 @@ function spawned()
 		working = true
 		pcall(function()
 			local rweld = Instance.new("Weld", char["Right Arm"])
+			local lweld = Instance.new("Weld", char["Left Arm"])
 			local tweld = Instance.new("Weld", char.HumanoidRootPart)
 			rweld.Part0 = char["Torso"]
 			rweld.Part1 = char["Right Arm"]
 			rweld.C0 = CFrame.new(1.5, 0, 0)
+			lweld.Part0 = char.Torso
+			lweld.Part1 = char["Left Arm"]
+			lweld.C0 = CFrame.new(-1.5, 0, 0)
 			tweld.Part0 = char.HumanoidRootPart
 			tweld.Part1 = char.Torso
+
 			local cor = coroutine.wrap(function()
-				lerp(tweld,tweld.C0,CFrame.new(0, 0, 0) * CFrame.Angles(0, math.rad(45), 0),0.08)
+				lerp(tweld,tweld.C0,CFrame.new(0, 0, 0) * CFrame.Angles(0, math.rad(-45), 0),0.08)
 			end)
 			cor()
-			lerp(rweld,rweld.C0,CFrame.new(1.35, 0.5, -1.2) * CFrame.Angles(0, math.rad(110), math.rad(90)),0.08)
+			lerp(rweld,rweld.C0,CFrame.new(1.5, 0.5, 0.5) * CFrame.Angles(0, math.rad(-45), math.rad(150)),0.08)
 			wait(0.2)
 			local at1 = Instance.new("Attachment", handle)
 			local at2 = Instance.new("Attachment", handle)
 			at1.Visible = false
-			at1.Position = Vector3.new(5, 0, 0)
+			at1.Position = Vector3.new(0, -1.75, 0)
 			at2.Visible = false
-			at2.Position = Vector3.new(1, 0, 0)
+			at2.Position = Vector3.new(0, -0.5, 0)
 
 			local trail = Instance.new("Trail", handle)
 			trail.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, trail.Parent.Color), ColorSequenceKeypoint.new(1, trail.Parent.Color)})
@@ -4234,10 +4284,10 @@ function spawned()
 			swinging = true
 
 			local cor = coroutine.wrap(function()
-				lerp(tweld,tweld.C0,CFrame.new(0, 0, 0) * CFrame.Angles(0, math.rad(-45), 0),0.04)
+				lerp(tweld,tweld.C0,CFrame.new(0, 0, 0) * CFrame.Angles(0, math.rad(45), 0),0.04)
 			end)
 			cor()
-			lerp(rweld,rweld.C0,CFrame.new(2, 0.5, 0) * CFrame.Angles(0, math.rad(0), math.rad(90)),0.04)
+			lerp(rweld,rweld.C0,CFrame.new(1.5, 0.5, -0.5) * CFrame.Angles(0, math.rad(45), math.rad(90)),0.04)
 			wait(0.2)
 			swinging = false
 			trail:Destroy()
@@ -4249,11 +4299,18 @@ function spawned()
 			cor()
 			lerp(rweld,rweld.C0,CFrame.new(1.5, 0, 0) * CFrame.Angles(0, math.rad(0), math.rad(0)),0.08)
 			rweld:Destroy()
+			lweld:Destroy()
 			tweld:Destroy()
 			if rightclone and char:FindFirstChild('Right Arm') and char:FindFirstChild('Torso') then
 				local clone = rightclone:Clone()
 				clone.Part0 = char.Torso
 				clone.Part1 = char["Right Arm"]
+				clone.Parent = char.Torso
+			end
+			if leftclone and char:FindFirstChild('Left Arm') and char:FindFirstChild('Torso') then
+				local clone = leftclone:Clone()
+				clone.Part0 = char.Torso
+				clone.Part1 = char["Left Arm"]
 				clone.Parent = char.Torso
 			end
 			if torsoclone and char:FindFirstChild('Torso') and char:FindFirstChild('HumanoidRootPart') then
@@ -4266,217 +4323,537 @@ function spawned()
 		working = false
 	end
 
-	mouse.KeyDown:connect(function(key)
-		if key == "z" then
-			if working == false then
-				if equipped == false then
-					hideEquipNotify()
-					equip()
-					notify("Press 1 for knife, 2 for katana, 3 for sausage mode, Q to unequip.")
-				else
-					unequip()
+	function grab()
+		working = true
+		pcall(function()
+			local rweld = Instance.new("Weld", char["Right Arm"])
+			local lweld = Instance.new("Weld", char["Left Arm"])
+			rweld.Part0 = char["Torso"]
+			rweld.Part1 = char["Right Arm"]
+			rweld.C0 = CFrame.new(1.5, 0, 0)
+			lweld.Part0 = char.Torso
+			lweld.Part1 = char["Left Arm"]
+			lweld.C0 = CFrame.new(-1.5, 0, 0)
+
+			local cor = coroutine.wrap(function()
+				lerp(lweld,lweld.C0,CFrame.new(-1.3, 0.7, -1) * CFrame.Angles(0, math.rad(-70), math.rad(-105)),0.08)
+			end)
+			cor()
+			lerp(rweld,rweld.C0,CFrame.new(1.3, 0.7, -1) * CFrame.Angles(0, math.rad(70), math.rad(105)),0.08)
+
+			local try = 0
+			grabbing = true
+			repeat wait(0.05) try = try + 0.05 until grabbed ~= nil or try > 0.5
+			grabbing = false
+			if grabbed == nil then
+				local cor = coroutine.wrap(function()
+					lerp(lweld,lweld.C0,CFrame.new(-1.5, 0, 0) * CFrame.Angles(0, 0, 0),0.08)
+				end)
+				cor()
+				lerp(rweld,rweld.C0,CFrame.new(1.5, 0, 0) * CFrame.Angles(0, 0, 0),0.08)
+				rweld:Remove()
+				lweld:Remove()
+				if rightclone and char:FindFirstChild('Right Arm') and char:FindFirstChild('Torso') then
+					local clone = rightclone:Clone()
+					clone.Part0 = char.Torso
+					clone.Part1 = char["Right Arm"]
+					clone.Parent = char.Torso
 				end
+				if leftclone and char:FindFirstChild('Left Arm') and char:FindFirstChild('Torso') then
+					local clone = leftclone:Clone()
+					clone.Part0 = char.Torso
+					clone.Part1 = char["Left Arm"]
+					clone.Parent = char.Torso
+				end
+				working = false
+			else
+				grabweld = Instance.new("Weld")
+				pcall(function()
+					grabweld.Parent = grabbed.Torso
+					grabweld.Part0 = grabbed.Torso
+					grabweld.Part1 = char["Left Arm"]
+					grabweld.C0 = CFrame.new(0, 0, 1) * CFrame.Angles(0, math.rad(180), 0)
+				end)
+				pcall(function()
+					grabweld.Parent = grabbed.UpperTorso
+					grabweld.Part0 = grabbed.UpperTorso
+					grabweld.Part1 = char["Left Arm"]
+					grabweld.C0 = CFrame.new(0, 0, 1) * CFrame.Angles(0, math.rad(180), 0)
+				end)
+				local cor = coroutine.wrap(function()
+					lerp(lweld,lweld.C0,CFrame.new(-1.25, 0.5, -1) * CFrame.Angles(0, math.rad(-35), math.rad(-95)),0.08)
+				end)
+				cor()
+				lerp(rweld,rweld.C0,CFrame.new(1.25, 0.5, -1) * CFrame.Angles(0, math.rad(35), math.rad(95)),0.08)
 			end
-		elseif key == "q" then
-			if equipped == true and working == false then
-				if blademode == "handle" then
-					unequip()
-				elseif blademode == "knife" then
-					if grabbed then
-						throw()
+		end)
+	end
+
+	function release()
+		pcall(function()
+			grabweld:Remove()
+			local rweld = char["Right Arm"]:FindFirstChild("Weld")
+			local lweld = char["Left Arm"]:FindFirstChild("Weld")
+			local cor = coroutine.wrap(function()
+				lerp(lweld,lweld.C0,CFrame.new(-1.5, 0, 0) * CFrame.Angles(0, 0, 0),0.08)
+			end)
+			cor()
+			lerp(rweld,rweld.C0,CFrame.new(1.5, 0, 0) * CFrame.Angles(0, 0, 0),0.08)
+			rweld:Remove()
+			lweld:Remove()
+			if rightclone and char:FindFirstChild('Right Arm') and char:FindFirstChild('Torso') then
+				local clone = rightclone:Clone()
+				clone.Part0 = char.Torso
+				clone.Part1 = char["Right Arm"]
+				clone.Parent = char.Torso
+			end
+			if leftclone and char:FindFirstChild('Left Arm') and char:FindFirstChild('Torso') then
+				local clone = leftclone:Clone()
+				clone.Part0 = char.Torso
+				clone.Part1 = char["Left Arm"]
+				clone.Parent = char.Torso
+			end
+			unstun(grabbed)
+		end)
+		grabbed = nil
+		working = false
+	end
+
+	function killgrabbed()
+		pcall(function()
+			local rweld = char["Right Arm"]:FindFirstChild("Weld")
+			local lweld = char["Left Arm"]:FindFirstChild("Weld")
+			local tweld = Instance.new("Weld", char.HumanoidRootPart)
+			tweld.Part0 = char.HumanoidRootPart
+			tweld.Part1 = char.Torso
+			local at1 = Instance.new("Attachment", handle)
+			local at2 = Instance.new("Attachment", handle)
+			at1.Visible = false
+			at1.Position = Vector3.new(0, -1.75, 0)
+			at2.Visible = false
+			at2.Position = Vector3.new(0, -0.5, 0)
+
+			local trail = Instance.new("Trail", handle)
+			trail.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, trail.Parent.Color), ColorSequenceKeypoint.new(1, trail.Parent.Color)})
+			trail.LightEmission = 0.25
+			trail.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 0.9), NumberSequenceKeypoint.new(1, 1)})
+			trail.Lifetime = 0.10
+			trail.MinLength = 0.05
+			trail.Attachment0 = at1
+			trail.Attachment1 = at2
+
+			local cor = coroutine.wrap(function()
+				lerp(tweld,tweld.C0,CFrame.new(0, 0, 0) * CFrame.Angles(0, math.rad(-45), 0),0.08)
+			end)
+			cor()
+			lerp(rweld,rweld.C0,CFrame.new(1.5, 0.5, 0.5) * CFrame.Angles(0, math.rad(-45), math.rad(150)),0.08)
+			wait(0.2)
+			local cor = coroutine.wrap(function()
+				lerp(tweld,tweld.C0,CFrame.new(0, 0, 0) * CFrame.Angles(0, math.rad(45), 0),0.04)
+			end)
+			cor()
+			lerp(rweld,rweld.C0,CFrame.new(1.5, 0.5, -0.5) * CFrame.Angles(0, math.rad(45), math.rad(90)),0.04)
+			wait(0.04)
+			deleteHeadViaF3X(grabbed)
+			grabbed:FindFirstChildOfClass('Humanoid').Health = 0
+			ragdollpart(grabbed,"Head",true,false)
+			grabweld:Destroy()
+			local sound = Instance.new('Sound',grabbed.Head)
+			sound.SoundId = 'rbxassetid://146594648'
+			sound.Volume = 10
+			sound.EmitterSize = player.CameraMaxZoomDistance+1
+			sound.MaxDistance = player.CameraMaxZoomDistance+1
+			sound:Play()
+			wait(0.2)
+			trail:Destroy()
+			at1:Destroy()
+			at2:Destroy()
+			local cor = coroutine.wrap(function()
+				lerp(lweld,lweld.C0,CFrame.new(-1.5, 0, 0) * CFrame.Angles(0, 0, 0),0.08)
+			end)
+			local cor2 = coroutine.wrap(function()
+				lerp(tweld,tweld.C0,CFrame.new(0, 0, 0) * CFrame.Angles(0, 0, 0),0.08)
+			end)
+			cor()
+			cor2()
+			lerp(rweld,rweld.C0,CFrame.new(1.5, 0, 0) * CFrame.Angles(0, math.rad(0), math.rad(0)),0.08)
+			rweld:Destroy()
+			lweld:Destroy()
+			tweld:Destroy()
+			if rightclone and char:FindFirstChild('Right Arm') and char:FindFirstChild('Torso') then
+				local clone = rightclone:Clone()
+				clone.Part0 = char.Torso
+				clone.Part1 = char["Right Arm"]
+				clone.Parent = char.Torso
+			end
+			if leftclone and char:FindFirstChild('Left Arm') and char:FindFirstChild('Torso') then
+				local clone = leftclone:Clone()
+				clone.Part0 = char.Torso
+				clone.Part1 = char["Left Arm"]
+				clone.Parent = char.Torso
+			end
+			if torsoclone and char:FindFirstChild('Torso') and char:FindFirstChild('HumanoidRootPart') then
+				local clone = torsoclone:Clone()
+				clone.Part0 = char.HumanoidRootPart
+				clone.Part1 = char.Torso
+				clone.Parent = char.HumanoidRootPart
+			end
+		end)
+		grabbed = nil
+		working = false
+	end
+
+	mouse.KeyDown:connect(function(key)
+		if usable then
+			if string.lower(key) == "z" then
+				hideEquipNotify()
+				if working == false then
+					if equipped == false then
+						equip()
 					else
-						getrid()
-						notify("Press 1 for knife, 2 for katana, 3 for sausage mode, Q to unequip.")
+						unequip()
+					end
+				end
+			elseif string.lower(key) == "x" and equipped == true and working == false then
+				if blademode == "handle" then
+					knifemode()
+					if firsttime == true then
+						firsttime = false
+						notify("Press F to swing, R to throw, and G to switch modes.",false)
+					end
+				elseif blademode == "knife" then
+					getrid()
+					katanamode()
+					if firsttime2 == true then
+						firsttime2 = false
+						notify("Press F to swing, Q to behead, and E to slice.",false)
 					end
 				elseif blademode == "katana" then
-					if grabbing == false then
-						katanaQ()
-					end
-				elseif blademode == "reboot" then
-					if grabbing == false then
-						raep()
-					end
+					getrid()
 				end
-			end
-		elseif key == "1" then
-			if equipped == true and blademode == "handle" and working == false then
-				knifemode()
-				notify("Left click to swing, F to grab, R to change mode (Current: "..mode.."), Q to put away.")
-			end
-		elseif key == "2" then
-			if equipped == true and blademode == "handle" and working == false then
-				katanamode()
-				notify("Left click to swing, E to dash slash, Q to dash stab, R to change mode (Current: "..mode.."), Q to put away.")
-			end
-		elseif key == "3" then
-			if childlock == false then
-				if equipped == true and blademode == "handle" and working == false then
+			elseif string.lower(key) == "b" and childlock == false then
+				if blademode ~= "reboot" and working == false then
+					getrid()
 					reboot()
-					notify("Left click to swing, Q to suck, R to change mode (Current: "..mode.."), Q to put away.")
+					if firsttime5 == true then
+						firsttime5 = false
+						notify("Press F to penetrate.",false)
+					end
+				elseif blademode == "reboot" and working == false then
+					getrid()
 				end
-			else
-				notify("Child lock is enabled! Please go to the customize menu and solve the math problem.")
-			end
-		elseif key == "r" then
-			if equipped == true and blademode ~= "handle" then
-				if mode == "kill" then
-					mode = "ragdoll"
-					notify("Mode set to ragdoll")
-				elseif mode == "ragdoll" then
-					mode = "kill"
-					notify("Mode set to kill")
+			elseif string.lower(key) == "f" and equipped == true and working == false then
+				if blademode == "knife" then
+					swing()
+				elseif blademode == "katana" then
+					katanaswing()
 				end
-			end
-		elseif key == "f" then
-			if equipped == true and blademode == "knife" and working == false then
-				if grabbing == false then
+			elseif string.lower(key) == "f" and working == false then
+				if blademode == "reboot" then
+					raep()
+				end
+			elseif string.lower(key) == "q" and equipped == true and working == false then
+				if blademode == "katana" then
+					katanaQ()
+				end
+			elseif string.lower(key) == "e" and equipped == true and working == false then
+				if blademode == "katana" then
+					katanaE()
+				end
+			elseif string.lower(key) == "t" and equipped == true and working == false then
+				if blademode == "katana" then
+					begoneTHOUGHT()
+				end
+			elseif string.lower(key) == "r" and equipped == true and working == false then
+				if blademode == "knife" then
+					yeet()
+				end
+			elseif string.lower(key) == "g" and equipped == true and working == false then
+				if blademode == "knife" then
+					if mode == "kill" then
+						mode = "ragdoll"
+						notify("Mode set to ragdoll.",false)
+					elseif mode == "ragdoll" then
+						mode = "fuck"
+						notify("Mode set to fuck.",false)
+					elseif mode == "fuck" then
+						mode = "kill"
+						notify("Mode set to kill.",false)
+					end
+				end
+			elseif string.lower(key) == "c" and working == false then
+				if grabbed == nil then
 					grab()
-					notify("Press Q to throw, E to stab, F to release.")
-				elseif grabbed then
+					if firsttime3 == true then
+						firsttime3 = false
+						notify("Press C again to release, V to throw, and B to kill.",false)
+					end
+				else
 					release()
 				end
-			end
-		elseif key == "e" then
-			if equipped == true and blademode == "knife" and grabbed then
-				stab()
-			elseif equipped == true and blademode == "katana" and working == false then
-				katanaE()
-			elseif equipped == true and blademode == "reboot" and working == false then
-				begoneTHOUGHT()
-			end
-		elseif key == "p" then
-			if sounding == false then
-				sounding = true
-				badass:Play()
-			else
-				sounding = false
-				badass:Stop()
-			end
-		elseif key == "b" then
-			if childlock == false then
+			elseif string.lower(key) == "v" and working == true then
+				if grabbed ~= nil then
+					throw()
+				end
+			elseif string.lower(key) == "b" and working == true and childlock == false then
+				if grabbed ~= nil then
+					killgrabbed()
+				end
+			elseif string.lower(key) == "h" and working == false then
+				if sounding == false then
+					sounding = true
+					badass:Play()
+				else
+					sounding = false
+					badass:Stop()
+				end
+			elseif string.lower(key) == "n" then
 				oogabooga()
-			else
-				notify("Child lock is enabled! Please go to the customize menu and solve the math problem.")
+				if firsttime4 == true then
+					firsttime4 = false
+					notify("Press N again to get back up.",false)
+				end
 			end
 		end
 	end)
-	mouse.Button1Down:connect(function()
-		if equipped == true and working == false then
-			if blademode == "knife" then
-				swing()
-			elseif blademode == "katana" then
-				katanaswing()
-			elseif blademode == "reboot" then
-				swing()
-			end
+
+	char.DescendantAdded:connect(function(des)
+		if des:IsA('BasePart') and des.Name ~= "Collision" and des.Name ~= "ayybleed" and des.Name ~= "Blood" and des.Parent ~= handle and des.Parent.Parent ~= handle and des.Parent.Name ~= "big ass knife" and des.Parent.Name ~= "bitch ass knife" and des.Parent.Name ~= "Projectile" then
+			des.Touched:connect(function(tou)
+				if swinging == true then
+					if tou.Parent and tou.Parent:FindFirstChildOfClass('Humanoid') and tou.Parent ~= player.Character then
+						if gettingeem == true and goteem == nil then
+							goteem = tou.Parent
+							stun(goteem)
+							local weld = Instance.new('Weld')
+							pcall(function()
+								weld.Parent = tou.Parent.Torso
+								weld.Part0 = tou.Parent.Torso
+								weld.Part1 = handle
+								weld.C0 = CFrame.new(0, 0, -2) * CFrame.Angles(0, math.rad(180), 0)
+							end)
+							pcall(function()
+								weld.Parent = tou.Parent.UpperTorso
+								weld.Part0 = tou.Parent.UpperTorso
+								weld.Part1 = handle
+								weld.C0 = CFrame.new(0, 0, -2) * CFrame.Angles(0, math.rad(180), 0)
+							end)
+						elseif SLESH == true then
+							if tou.Parent:FindFirstChildOfClass('Humanoid').Health > 0 then
+								local sound = Instance.new('Sound',tou)
+								sound.SoundId = 'rbxassetid://146594648'
+								sound.Volume = 10
+								sound.EmitterSize = player.CameraMaxZoomDistance+1
+								sound.MaxDistance = player.CameraMaxZoomDistance+1
+								sound:Play()
+								ragdollpart(tou.Parent,tou.Name)
+							end
+						else
+							local sound = Instance.new('Sound',tou)
+							sound.SoundId = 'rbxassetid://146594648'
+							sound.Volume = 10
+							sound.EmitterSize = player.CameraMaxZoomDistance+1
+							sound.MaxDistance = player.CameraMaxZoomDistance+1
+							sound:Play()
+							if mode == "kill" then
+								deleteHeadViaF3X(tou.Parent)
+								tou.Parent:FindFirstChildOfClass('Humanoid').Health = 0
+								ragdollpart(tou.Parent,"Head",true,false)
+							elseif mode == "ragdoll" then
+								ragdollpart(tou.Parent,tou.Name)
+							elseif mode == "fuck" then
+								ragdollpart(tou.Parent,"Head",false,false)
+							end
+						end
+					elseif tou.Parent.Parent and tou.Parent.Parent:FindFirstChildOfClass('Humanoid') and tou.Parent.Parent ~= player.Character then
+						if gettingeem == true and goteem == nil then
+							goteem = tou.Parent.Parent
+							stun(goteem)
+							local weld = Instance.new('Weld')
+							pcall(function()
+								weld.Parent = tou.Parent.Parent.Torso
+								weld.Part0 = tou.Parent.Parent.Torso
+								weld.Part1 = handle
+								weld.C0 = CFrame.new(0, 0, -2) * CFrame.Angles(0, math.rad(180), 0)
+							end)
+							pcall(function()
+								weld.Parent = tou.Parent.Parent.UpperTorso
+								weld.Part0 = tou.Parent.Parent.UpperTorso
+								weld.Part1 = handle
+								weld.C0 = CFrame.new(0, 0, -2) * CFrame.Angles(0, math.rad(180), 0)
+							end)
+						elseif SLESH == true then
+							if tou.Parent.Parent:FindFirstChildOfClass('Humanoid').Health > 0 then
+								local sound = Instance.new('Sound',tou)
+								sound.SoundId = 'rbxassetid://146594648'
+								sound.Volume = 10
+								sound.EmitterSize = player.CameraMaxZoomDistance+1
+								sound.MaxDistance = player.CameraMaxZoomDistance+1
+								sound:Play()
+								ragdollpart(tou.Parent.Parent,tou.Name)
+							end
+						else
+							local sound = Instance.new('Sound',tou)
+							sound.SoundId = 'rbxassetid://146594648'
+							sound.Volume = 10
+							sound.EmitterSize = player.CameraMaxZoomDistance+1
+							sound.MaxDistance = player.CameraMaxZoomDistance+1
+							sound:Play()
+							if mode == "kill" then
+								deleteHeadViaF3X(tou.Parent.Parent)
+								tou.Parent.Parent:FindFirstChildOfClass('Humanoid').Health = 0
+								ragdollpart(tou.Parent.Parent,"Head",true,false)
+							elseif mode == "ragdoll" then
+								ragdollpart(tou.Parent.Parent,tou.Name)
+							elseif mode == "fuck" then
+								ragdollpart(tou.Parent.Parent,"Head",false,false)
+							end
+						end
+					end
+				elseif grabbing == true and grabbed == nil then
+					if tou.Parent and tou.Parent:FindFirstChildOfClass('Humanoid') and tou.Parent ~= player.Character then
+						grabbed = tou.Parent
+						stun(grabbed)
+					elseif tou.Parent.Parent and tou.Parent.Parent:FindFirstChildOfClass('Humanoid') and tou.Parent.Parent ~= player.Character then
+						grabbed = tou.Parent.Parent
+						stun(grabbed)
+					end
+				elseif MOAN == true then
+					if tou.Parent and tou.Parent:FindFirstChildOfClass('Humanoid') and tou.Parent ~= player.Character then
+						aidsificating = tou.Parent
+						stun(aidsificating)
+					elseif tou.Parent.Parent and tou.Parent.Parent:FindFirstChildOfClass('Humanoid') and tou.Parent.Parent ~= player.Character then
+						aidsificating = tou.Parent.Parent
+						stun(aidsificating)
+					end
+				end
+			end)
 		end
 	end)
-	local coru = coroutine.wrap(function()
-		local hit = {}
-		while usable do
-			if swinging == true then
-				for i,v in pairs(handle:GetDescendants()) do
-					if v:IsA('BasePart') and v.Name ~= "Blood" and v.Name ~= "BloodPuddle" then
-						for a,c in pairs(workspace:GetDescendants()) do
-							if c:IsA('BasePart') and c.Name ~= "Blood" and c.Name ~= "BloodPuddle" then
-								if c.Parent ~= char and c.Parent.Parent ~= char and c.Parent:FindFirstChildOfClass('Humanoid') and c.Parent:FindFirstChildOfClass('Humanoid').Health > 0 then
-									local mag = (v.Position-c.Position).magnitude
-									if mag < 5 then
-										local found = false
-										for _,d in pairs(hit) do
-											if d == c.Parent then
-												found = true
-											end
-										end
-										if found == false then
-											table.insert(hit,c.Parent)
-											stampHitBlood(c)
-											if SLESH == true then
-												local sound = Instance.new("Sound", c.Parent.Head)
-												local pick = math.random(1, 3)
-												if pick == 1 then sound.SoundId = "rbxassetid://444667844" end
-												if pick == 2 then sound.SoundId = "rbxassetid://444667824" end
-												if pick == 3 then sound.SoundId = "rbxassetid://444667859" end
-												sound:Play()
-												ragdollpart(c.Parent,"Head",false,false)
-												deleteHeadViaF3X(c.Parent)
-												for _,w in pairs(c.Parent:GetDescendants()) do
-													if w:IsA('Weld') then w:Destroy() end
-												end
-												c.Parent:FindFirstChildOfClass('Humanoid').Health = 0
-											elseif gettingeem == true then
-												goteem = c.Parent
-												local weld = Instance.new("Weld", handle)
-												weld.Part0 = handle
-												local thing = "Torso"
-												if c.Parent:FindFirstChild('UpperTorso') then
-													thing = "UpperTorso"
-												end
-												weld.Part1 = c.Parent[thing]
-												weld.C0 = CFrame.new(5, 0, 0)
-												for _,w in pairs(c.Parent:GetDescendants()) do
-													if w:IsA('Weld') and w ~= weld then w:Destroy() end
-												end
-											elseif mode == "kill" then
-												local sound = Instance.new("Sound", c.Parent.Head)
-												local pick = math.random(1, 3)
-												if pick == 1 then sound.SoundId = "rbxassetid://444667844" end
-												if pick == 2 then sound.SoundId = "rbxassetid://444667824" end
-												if pick == 3 then sound.SoundId = "rbxassetid://444667859" end
-												sound:Play()
-												ragdollpart(c.Parent,c.Name)
-												c.Parent:FindFirstChildOfClass('Humanoid').Health = 0
-											elseif mode == "ragdoll" then
-												ragdollpart(c.Parent,c.Name)
-											end
-										end
-									end
-								end
+
+	for _,des in pairs(char:GetDescendants()) do
+		if des:IsA('BasePart') and des.Name ~= "Collision" and des.Name ~= "ayybleed" and des.Name ~= "Blood" and des.Parent ~= handle and des.Parent.Parent ~= handle and des.Parent.Name ~= "big ass knife" and des.Parent.Name ~= "bitch ass knife" and des.Parent.Name ~= "Projectile" then
+			des.Touched:connect(function(tou)
+				if swinging == true then
+					if tou.Parent and tou.Parent:FindFirstChildOfClass('Humanoid') and tou.Parent ~= player.Character then
+						if gettingeem == true and goteem == nil then
+							goteem = tou.Parent
+							stun(goteem)
+							local weld = Instance.new('Weld')
+							pcall(function()
+								weld.Parent = tou.Parent.Torso
+								weld.Part0 = tou.Parent.Torso
+								weld.Part1 = handle
+								weld.C0 = CFrame.new(0, 0, -2) * CFrame.Angles(0, math.rad(180), 0)
+							end)
+							pcall(function()
+								weld.Parent = tou.Parent.UpperTorso
+								weld.Part0 = tou.Parent.UpperTorso
+								weld.Part1 = handle
+								weld.C0 = CFrame.new(0, 0, -2) * CFrame.Angles(0, math.rad(180), 0)
+							end)
+						elseif SLESH == true then
+							if tou.Parent:FindFirstChildOfClass('Humanoid').Health > 0 then
+								local sound = Instance.new('Sound',tou)
+								sound.SoundId = 'rbxassetid://146594648'
+								sound.Volume = 10
+								sound.EmitterSize = player.CameraMaxZoomDistance+1
+								sound.MaxDistance = player.CameraMaxZoomDistance+1
+								sound:Play()
+								ragdollpart(tou.Parent,tou.Name)
+							end
+						else
+							local sound = Instance.new('Sound',tou)
+							sound.SoundId = 'rbxassetid://146594648'
+							sound.Volume = 10
+							sound.EmitterSize = player.CameraMaxZoomDistance+1
+							sound.MaxDistance = player.CameraMaxZoomDistance+1
+							sound:Play()
+							if mode == "kill" then
+								deleteHeadViaF3X(tou.Parent)
+								tou.Parent:FindFirstChildOfClass('Humanoid').Health = 0
+								ragdollpart(tou.Parent,"Head",true,false)
+							elseif mode == "ragdoll" then
+								ragdollpart(tou.Parent,tou.Name)
+							elseif mode == "fuck" then
+								ragdollpart(tou.Parent,"Head",false,false)
+							end
+						end
+					elseif tou.Parent.Parent and tou.Parent.Parent:FindFirstChildOfClass('Humanoid') and tou.Parent.Parent ~= player.Character then
+						if gettingeem == true and goteem == nil then
+							goteem = tou.Parent.Parent
+							stun(goteem)
+							local weld = Instance.new('Weld')
+							pcall(function()
+								weld.Parent = tou.Parent.Parent.Torso
+								weld.Part0 = tou.Parent.Parent.Torso
+								weld.Part1 = handle
+								weld.C0 = CFrame.new(0, 0, -2) * CFrame.Angles(0, math.rad(180), 0)
+							end)
+							pcall(function()
+								weld.Parent = tou.Parent.Parent.UpperTorso
+								weld.Part0 = tou.Parent.Parent.UpperTorso
+								weld.Part1 = handle
+								weld.C0 = CFrame.new(0, 0, -2) * CFrame.Angles(0, math.rad(180), 0)
+							end)
+						elseif SLESH == true then
+							if tou.Parent.Parent:FindFirstChildOfClass('Humanoid').Health > 0 then
+								local sound = Instance.new('Sound',tou)
+								sound.SoundId = 'rbxassetid://146594648'
+								sound.Volume = 10
+								sound.EmitterSize = player.CameraMaxZoomDistance+1
+								sound.MaxDistance = player.CameraMaxZoomDistance+1
+								sound:Play()
+								ragdollpart(tou.Parent.Parent,tou.Name)
+							end
+						else
+							local sound = Instance.new('Sound',tou)
+							sound.SoundId = 'rbxassetid://146594648'
+							sound.Volume = 10
+							sound.EmitterSize = player.CameraMaxZoomDistance+1
+							sound.MaxDistance = player.CameraMaxZoomDistance+1
+							sound:Play()
+							if mode == "kill" then
+								deleteHeadViaF3X(tou.Parent.Parent)
+								tou.Parent.Parent:FindFirstChildOfClass('Humanoid').Health = 0
+								ragdollpart(tou.Parent.Parent,"Head",true,false)
+							elseif mode == "ragdoll" then
+								ragdollpart(tou.Parent.Parent,tou.Name)
+							elseif mode == "fuck" then
+								ragdollpart(tou.Parent.Parent,"Head",false,false)
 							end
 						end
 					end
-				end
-			elseif grabbing == true and grabbed == nil then
-				for a,c in pairs(workspace:GetDescendants()) do
-					if c:IsA('BasePart') and c.Name ~= "Blood" and c.Name ~= "BloodPuddle" then
-						if c.Parent ~= char and c.Parent.Parent ~= char and c.Parent:FindFirstChildOfClass('Humanoid') and c.Parent:FindFirstChildOfClass('Humanoid').Health > 0 then
-							local mag = (char["Left Arm"].Position-c.Position).magnitude
-							if mag < 3 then
-								grabbed = c.Parent
-							end
-						end
+				elseif grabbing == true and grabbed == nil then
+					if tou.Parent and tou.Parent:FindFirstChildOfClass('Humanoid') and tou.Parent ~= player.Character then
+						grabbed = tou.Parent
+						stun(grabbed)
+					elseif tou.Parent.Parent and tou.Parent.Parent:FindFirstChildOfClass('Humanoid') and tou.Parent.Parent ~= player.Character then
+						grabbed = tou.Parent.Parent
+						stun(grabbed)
+					end
+				elseif MOAN == true then
+					if tou.Parent and tou.Parent:FindFirstChildOfClass('Humanoid') and tou.Parent ~= player.Character then
+						aidsificating = tou.Parent
+						stun(aidsificating)
+					elseif tou.Parent.Parent and tou.Parent.Parent:FindFirstChildOfClass('Humanoid') and tou.Parent.Parent ~= player.Character then
+						aidsificating = tou.Parent.Parent
+						stun(aidsificating)
 					end
 				end
-			elseif MOAN == true and aidsificating == nil then
-				for a,c in pairs(workspace:GetDescendants()) do
-					if c:IsA('BasePart') and c.Name ~= "Blood" and c.Name ~= "BloodPuddle" then
-						if c.Parent ~= char and c.Parent.Parent ~= char and c.Parent:FindFirstChildOfClass('Humanoid') and c.Parent:FindFirstChildOfClass('Humanoid').Health > 0 then
-							local mag = (handle.Position-c.Position).magnitude
-							if mag < 4 then
-								aidsificating = c.Parent
-							end
-						end
-					end
-				end
-			else
-				hit = {}
-			end
-			wait(0.05)
+			end)
 		end
-	end)
-	coru()
+	end
 end
 
 spawned()
 
-local lastTime = tick()
-local frameCount = 0
-game:GetService("RunService").RenderStepped:connect(function()
-	frameCount = frameCount + 1
-	local currentTime = tick()
-	if currentTime - lastTime >= 1 then
-		fps.Text = "FPS: " .. frameCount
-		frameCount = 0
-		lastTime = currentTime
+local last = tick()
+game:GetService('RunService').RenderStepped:connect(function()
+	local now = tick()
+	local dt = now - last
+	last = now
+	if dt > 0 then
+		fps.Text = "FPS: "..math.floor(1/dt + 0.5)
 	end
 end)
