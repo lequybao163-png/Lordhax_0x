@@ -1975,7 +1975,7 @@ local SKIN_CONFIG = {
 
 	-- Máu khối (chém trúng + chết ở chân)
 	BloodEnabled = true,
-	BloodDecalId = 135695034210741,
+	BloodDecalId = 90604352351727,
 	BloodBlockSize = Vector3.new(4.4, 0.14, 4.4),
 	BloodBlockColor = Color3.new(1, 1, 1),
 	BloodBlockLifetime = 15,
@@ -2613,19 +2613,6 @@ local function populateScriptList()
 end
 
 populateScriptList()
-
--- Nút thu gọn (–) và đóng (X) trên thanh Lobby
-do
-	local minimized = false
-	LMG2L["TextButton2_4"].MouseButton1Click:Connect(function()
-		minimized = not minimized
-		LMG2L["Main_d"].Visible = not minimized
-		LMG2L["TextLabel2_1d"].Text = minimized and "> Đã thu gọn AIDS" or "> Đã mở lại AIDS"
-	end)
-	LMG2L["TextButton_7"].MouseButton1Click:Connect(function()
-		LMG2L["AIDS_1"]:Destroy()
-	end)
-end
 
 
 -- Players.dirga_officia.PlayerGui.AIDS.Lobby.dragg
