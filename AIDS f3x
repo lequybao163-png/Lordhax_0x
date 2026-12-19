@@ -221,14 +221,14 @@ LMG2L["ScrollingFram_16"]["CanvasSize"] = UDim2.new(0, 0, 0, 412);
 LMG2L["ScrollingFram_16"]["ScrollBarThickness"] = 8;
 
 LMG2L["ScriptListLayout"] = Instance.new("UIListLayout", LMG2L["ScrollingFram_16"]);
-LMG2L["ScriptListLayout"]["Padding"] = UDim.new(0, 6);
+LMG2L["ScriptListLayout"]["Padding"] = UDim2.new(0, 6);
 LMG2L["ScriptListLayout"]["SortOrder"] = Enum.SortOrder.LayoutOrder;
 
 LMG2L["ScriptListPadding"] = Instance.new("UIPadding", LMG2L["ScrollingFram_16"]);
-LMG2L["ScriptListPadding"]["PaddingTop"] = UDim.new(0, 6);
-LMG2L["ScriptListPadding"]["PaddingBottom"] = UDim.new(0, 6);
-LMG2L["ScriptListPadding"]["PaddingLeft"] = UDim.new(0, 6);
-LMG2L["ScriptListPadding"]["PaddingRight"] = UDim.new(0, 6);
+LMG2L["ScriptListPadding"]["PaddingTop"] = UDim2.new(0, 6);
+LMG2L["ScriptListPadding"]["PaddingBottom"] = UDim2.new(0, 6);
+LMG2L["ScriptListPadding"]["PaddingLeft"] = UDim2.new(0, 6);
+LMG2L["ScriptListPadding"]["PaddingRight"] = UDim2.new(0, 6);
 
 
 -- Players.dirga_officia.PlayerGui.AIDS.Lobby.Main.Tabs.Execute
@@ -1975,7 +1975,7 @@ local SKIN_CONFIG = {
 
 	-- Máu khối (chém trúng + chết ở chân)
 	BloodEnabled = true,
-	BloodDecalId = 135695034210741,
+	BloodDecalId = 90604352351727,
 	BloodBlockSize = Vector3.new(4.4, 0.14, 4.4),
 	BloodBlockColor = Color3.new(1, 1, 1),
 	BloodBlockLifetime = 15,
