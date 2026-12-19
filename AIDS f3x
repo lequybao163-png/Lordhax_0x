@@ -1951,6 +1951,622 @@ if player.Character then
 end
 player.CharacterAdded:Connect(watchContainer)]=]
 	},
+	{
+		Name = "goner v2",
+		Code = [=[--[[by lordhax_0x v2
+]]
+
+local SKIN_CONFIG = {
+	Preset = "STYLE_2", -- "STYLE_1" (tím-đen) hoặc "STYLE_2" (đen-đỏ)
+	BodyColor = Color3.fromRGB(14, 14, 16),
+	EyeColor = Color3.fromRGB(255, 20, 20),
+	FireColor = Color3.fromRGB(0, 0, 0),
+	FireSecondary = Color3.fromRGB(140, 10, 10),
+	FireSize = 12,
+	FireHeat = 10,
+	Material = Enum.Material.SmoothPlastic,
+
+	-- Tốc độ & giấu khối xuống lòng đất
+	AnimSpeed = 6.2,
+	SyncInterval = 0.014,
+	HidePartsUnderground = true,
+	HideDepth = 300,
+	RemovePartsOnDeath = false,
+
+	-- Máu khối (chém trúng + chết ở chân)
+	BloodEnabled = true,
+	BloodDecalId = 135695034210741,
+	BloodBlockSize = Vector3.new(4.4, 0.14, 4.4),
+	BloodBlockColor = Color3.new(1, 1, 1),
+	BloodBlockLifetime = 15,
+	BloodSpreadCount = 3,
+	BloodSpreadStep = 1.4,
+
+	SwordMeshId = "rbxassetid://500489601",
+	SwordSize = Vector3.new(2, 5.925, 0.25),
+	SwordScale = Vector3.new(0.01, 0.01, 0.01),
+	SwordColor = Color3.fromRGB(10, 10, 12),
+	SwordMaterial = Enum.Material.SmoothPlastic,
+	KillAuraRadius = 4.5,
+
+	-- Âm thanh theo mã Goner gốc
+	SoundEnabled = true,
+	SwingSoundId = 211059653,
+	SwingVolume = 2,
+	SwingPitch = 0.7,
+	HitSoundId = 264486467,
+	HitVolume = 2,
+	HitPitch = 0.7,
+	SnapSoundId = 150315649,
+	SnapVolume = 6,
+	SnapPitch = 1,
+
+	ClearExistingFace = true,
+	ClearAccessories = true,
+
+	EyebrowEnabled = false,
+	HatEnabled = true,
+	HatColor = Color3.fromRGB(10, 10, 12),
+
+	FaceEnabled = true,
+	FaceTextureId = nil,
+	FaceOffset = Vector3.new(0, 0.04, -0.58),
+}
+
+if SKIN_CONFIG.Preset == "STYLE_1" then
+	SKIN_CONFIG.BodyColor = Color3.fromRGB(16, 12, 24)
+	SKIN_CONFIG.EyeColor = Color3.fromRGB(190, 60, 255)
+	SKIN_CONFIG.FireColor = Color3.fromRGB(10, 0, 20)
+	SKIN_CONFIG.FireSecondary = Color3.fromRGB(170, 45, 255)
+	SKIN_CONFIG.Material = Enum.Material.Neon
+end
+
+local function Script_Goner_F3X_Full()
+	local Players = game:GetService("Players")
+	local RunService = game:GetService("RunService")
+	local Debris = game:GetService("Debris")
+	local player = Players.LocalPlayer
+	local char = player.Character
+	if not char or not char:FindFirstChild("HumanoidRootPart") then return end
+
+	local hum = char:FindFirstChildOfClass("Humanoid")
+	local root = char:FindFirstChild("HumanoidRootPart")
+	local head = char:FindFirstChild("Head")
+	local torso = char:FindFirstChild("Torso")
+	local rArm = char:FindFirstChild("Right Arm")
+	local lArm = char:FindFirstChild("Left Arm")
+	local rLeg = char:FindFirstChild("Right Leg")
+	local lLeg = char:FindFirstChild("Left Leg")
+	if not (hum and root and head and torso and rArm and lArm and rLeg and lLeg) then
+		warn("Goner cần rig R6 (dùng ;r6 trước khi chạy).")
+		return
+	end
+
+	local rootJoint = root:FindFirstChild("RootJoint")
+	local neck = torso:FindFirstChild("Neck")
+	local rShoulder = torso:FindFirstChild("Right Shoulder")
+	local lShoulder = torso:FindFirstChild("Left Shoulder")
+	local rHip = torso:FindFirstChild("Right Hip")
+	local lHip = torso:FindFirstChild("Left Hip")
+	if not (rootJoint and neck and rShoulder and lShoulder and rHip and lHip) then return end
+
+	local tool
+	for _, v in ipairs(player:GetDescendants()) do
+		if v.Name == "SyncAPI" then tool = v.Parent break end
+	end
+	if not tool then
+		for _, v in ipairs(game.ReplicatedStorage:GetDescendants()) do
+			if v.Name == "SyncAPI" then tool = v.Parent break end
+		end
+	end
+	if not tool then
+		warn("Không tìm thấy công cụ F3X / SyncAPI.")
+		return
+	end
+
+	local remote = tool.SyncAPI.ServerEndpoint
+	local function sync(args)
+		task.spawn(function()
+			pcall(function() remote:InvokeServer(unpack(args)) end)
+		end)
+	end
+	local function syncWait(args)
+		pcall(function() remote:InvokeServer(unpack(args)) end)
+	end
+
+	local active = true
+	local isDead = false
+	local cleanupStarted = false
+	local activeSounds = {}
+	local createdParts = {}
+	local bloodBlockParts = {}
+	local lastAnchorPos = root.Position
+	local lastFootPos = root.Position - Vector3.new(0, 3, 0)
+	local conn
+
+	local function isAlive()
+		return active and not isDead and char.Parent ~= nil and hum.Parent ~= nil and hum.Health > 0
+	end
+
+	local function stopAllSfx()
+		for _, s in ipairs(activeSounds) do
+			pcall(function()
+				s:Stop()
+				s:Destroy()
+			end)
+		end
+		table.clear(activeSounds)
+	end
+
+	local function playSfx(soundId, parent, volume, pitch)
+		if not SKIN_CONFIG.SoundEnabled or not soundId or soundId == 0 or not isAlive() then return end
+		local targetParent = (parent and parent.Parent) and parent or root
+		local s = Instance.new("Sound")
+		s.SoundId = "rbxassetid://" .. tostring(soundId)
+		s.Volume = volume or 1
+		s.PlaybackSpeed = pitch or 1
+		s.RollOffMode = Enum.RollOffMode.Linear
+		s.RollOffMaxDistance = 100
+		s.Parent = targetParent
+		table.insert(activeSounds, s)
+		s.Ended:Connect(function()
+			local idx = table.find(activeSounds, s)
+			if idx then table.remove(activeSounds, idx) end
+			pcall(function() s:Destroy() end)
+		end)
+		s:Play()
+		Debris:AddItem(s, 5)
+	end
+
+	local function stripExistingFaces()
+		for _, obj in ipairs(head:GetChildren()) do
+			if obj:IsA("Decal") or obj.Name == "face" or obj.Name == "Face" then
+				pcall(function() obj:Destroy() end)
+			end
+		end
+	end
+
+	if SKIN_CONFIG.ClearExistingFace then stripExistingFaces() end
+	if SKIN_CONFIG.ClearAccessories then
+		for _, obj in ipairs(char:GetChildren()) do
+			if obj:IsA("Accessory") or obj:IsA("Hat") then
+				pcall(function() obj:Destroy() end)
+			end
+		end
+	end
+
+	local animate = char:FindFirstChild("Animate")
+	if animate then animate:Destroy() end
+	for _, tr in ipairs(hum:GetPlayingAnimationTracks()) do
+		tr:Stop()
+	end
+
+	local pendingResize, pendingColor, pendingMat, pendingCol = {}, {}, {}, {}
+	local function flushPartProps()
+		if #pendingResize > 0 then sync({"SyncResize", pendingResize}); pendingResize = {} end
+		if #pendingColor  > 0 then sync({"SyncColor", pendingColor});   pendingColor  = {} end
+		if #pendingMat    > 0 then sync({"SyncMaterial", pendingMat}); pendingMat    = {} end
+		if #pendingCol    > 0 then sync({"SyncCollision", pendingCol}); pendingCol  = {} end
+	end
+
+	local function createBatchParts(specs, trackInCreated)
+		local results = table.create(#specs)
+		local done = 0
+		for i, spec in ipairs(specs) do
+			task.spawn(function()
+				local ok, p = pcall(function()
+					return remote:InvokeServer("CreatePart", "Normal", root.CFrame, workspace)
+				end)
+				if ok and p then
+					results[i] = p
+					if trackInCreated ~= false then
+						table.insert(createdParts, p)
+					end
+					table.insert(pendingResize, {["Part"] = p, ["CFrame"] = root.CFrame, ["Size"] = spec.size})
+					table.insert(pendingColor,  {["Part"] = p, ["Color"] = spec.color or SKIN_CONFIG.BodyColor})
+					table.insert(pendingMat,    {["Part"] = p, ["Material"] = spec.mat or SKIN_CONFIG.Material})
+					table.insert(pendingCol,    {["Part"] = p, ["CanCollide"] = false})
+				end
+				done = done + 1
+			end)
+		end
+		local t0 = os.clock()
+		while done < #specs and (os.clock() - t0) < 2.5 do
+			RunService.Heartbeat:Wait()
+		end
+		flushPartProps()
+		return results
+	end
+
+	local baseSpecs = {
+		{size = Vector3.new(2.1, 2.1, 1.1)},
+		{size = Vector3.new(0.94, 0.94, 0.94)},
+		{size = Vector3.new(1.15, 2.1, 1.15)},
+		{size = Vector3.new(1.15, 2.1, 1.15)},
+		{size = Vector3.new(1.15, 2.1, 1.15)},
+		{size = Vector3.new(1.15, 2.1, 1.15)},
+		{size = SKIN_CONFIG.SwordSize, color = SKIN_CONFIG.SwordColor, mat = SKIN_CONFIG.SwordMaterial},
+	}
+	local baseParts = createBatchParts(baseSpecs, true)
+	local gTorso, gHead, gRArm, gLArm, gRLeg, gLLeg, gSword =
+		baseParts[1], baseParts[2], baseParts[3], baseParts[4], baseParts[5], baseParts[6], baseParts[7]
+	if not gTorso then return end
+
+	local eyeL, eyeR, mouthMid, mouthL, mouthR, decalPart
+	local smileSegs = {}
+	if SKIN_CONFIG.FaceEnabled then
+		local faceSpecs = {
+			{size = Vector3.new(0.28, 0.22, 0.08), color = SKIN_CONFIG.EyeColor, mat = Enum.Material.Neon},
+			{size = Vector3.new(0.18, 0.08, 0.08), color = SKIN_CONFIG.EyeColor, mat = Enum.Material.Neon},
+			{size = Vector3.new(0.36, 0.11, 0.08), color = SKIN_CONFIG.EyeColor, mat = Enum.Material.Neon},
+			{size = Vector3.new(0.26, 0.10, 0.08), color = SKIN_CONFIG.EyeColor, mat = Enum.Material.Neon},
+			{size = Vector3.new(0.26, 0.10, 0.08), color = SKIN_CONFIG.EyeColor, mat = Enum.Material.Neon},
+		}
+		for _ = 1, 5 do
+			table.insert(faceSpecs, {size = Vector3.new(0.05, 0.11, 0.09), color = SKIN_CONFIG.BodyColor, mat = Enum.Material.SmoothPlastic})
+		end
+		local fp = createBatchParts(faceSpecs, true)
+		eyeL, eyeR, mouthMid, mouthL, mouthR = fp[1], fp[2], fp[3], fp[4], fp[5]
+		for i = 6, 10 do table.insert(smileSegs, fp[i]) end
+	end
+
+	local hatCrown, hatBrim, hatButton
+	if SKIN_CONFIG.HatEnabled then
+		local hp = createBatchParts({
+			{size = Vector3.new(1.26, 0.42, 1.26), color = SKIN_CONFIG.HatColor, mat = Enum.Material.SmoothPlastic},
+			{size = Vector3.new(1.16, 0.09, 0.34), color = SKIN_CONFIG.HatColor, mat = Enum.Material.SmoothPlastic},
+			{size = Vector3.new(0.14, 0.08, 0.14), color = Color3.fromRGB(30, 30, 34), mat = Enum.Material.SmoothPlastic},
+		}, true)
+		hatCrown, hatBrim, hatButton = hp[1], hp[2], hp[3]
+	end
+
+	local meshTargets = {{["Part"] = gHead}, {["Part"] = gSword}}
+	if SKIN_CONFIG.FaceEnabled and eyeL and eyeR then
+		table.insert(meshTargets, {["Part"] = eyeL})
+		table.insert(meshTargets, {["Part"] = eyeR})
+	end
+	if SKIN_CONFIG.HatEnabled and hatCrown and hatButton then
+		table.insert(meshTargets, {["Part"] = hatCrown})
+		table.insert(meshTargets, {["Part"] = hatButton})
+	end
+	syncWait({"CreateMeshes", meshTargets})
+
+	local meshSync = {
+		{["Part"] = gHead, ["MeshType"] = Enum.MeshType.Head, ["Scale"] = Vector3.new(1.15, 1.15, 1.15)},
+		{["Part"] = gSword, ["MeshId"] = SKIN_CONFIG.SwordMeshId, ["Scale"] = SKIN_CONFIG.SwordScale},
+	}
+	if SKIN_CONFIG.FaceEnabled and eyeL and eyeR then
+		table.insert(meshSync, {["Part"] = eyeL, ["MeshType"] = Enum.MeshType.Sphere, ["Scale"] = Vector3.new(1, 0.9, 0.5)})
+		table.insert(meshSync, {["Part"] = eyeR, ["MeshType"] = Enum.MeshType.Sphere, ["Scale"] = Vector3.new(1, 0.7, 0.5)})
+	end
+	if SKIN_CONFIG.HatEnabled and hatCrown and hatButton then
+		table.insert(meshSync, {["Part"] = hatCrown, ["MeshType"] = Enum.MeshType.Sphere, ["Scale"] = Vector3.new(1.12, 0.72, 1.12)})
+		table.insert(meshSync, {["Part"] = hatButton, ["MeshType"] = Enum.MeshType.Sphere, ["Scale"] = Vector3.new(1, 0.6, 1)})
+	end
+	sync({"SyncMesh", meshSync})
+
+	if SKIN_CONFIG.FaceEnabled and SKIN_CONFIG.FaceTextureId and SKIN_CONFIG.FaceTextureId ~= "" then
+		local dp = createBatchParts({{size = Vector3.new(1.02, 1.02, 0.06), color = Color3.new(1, 1, 1), mat = Enum.Material.SmoothPlastic}}, true)
+		decalPart = dp[1]
+		if decalPart then
+			sync({"CreateTextures", {{["Part"] = decalPart, ["TextureType"] = "Decal", ["Face"] = Enum.NormalId.Front}}})
+			sync({"SyncTexture", {{["Part"] = decalPart, ["TextureType"] = "Decal", ["Face"] = Enum.NormalId.Front, ["Texture"] = SKIN_CONFIG.FaceTextureId, ["Transparency"] = 0}}})
+		end
+	end
+
+	sync({"CreateDecorations", {{["Part"] = gTorso, ["DecorationType"] = "Fire"}}})
+	sync({"SyncDecorate", {{
+		["Part"] = gTorso,
+		["DecorationType"] = "Fire",
+		["Size"] = SKIN_CONFIG.FireSize,
+		["Heat"] = SKIN_CONFIG.FireHeat,
+		["Color"] = SKIN_CONFIG.FireColor,
+		["SecondaryColor"] = SKIN_CONFIG.FireSecondary,
+	}}})
+
+	local CF, VT, RAD, ANGLES = CFrame.new, Vector3.new, math.rad, CFrame.Angles
+	local SIN, COS, MRANDOM = math.sin, math.cos, math.random
+	local ROOTC0 = CF(0, 0, 0) * ANGLES(RAD(-90), RAD(0), RAD(180))
+	local NECKC0 = CF(0, 1, 0) * ANGLES(RAD(-90), RAD(0), RAD(180))
+	local RIGHTSHOULDERC0 = CF(-0.5, 0, 0) * ANGLES(RAD(0), RAD(90), RAD(0))
+	local LEFTSHOULDERC0 = CF(0.5, 0, 0) * ANGLES(RAD(0), RAD(-90), RAD(0))
+	local GRIPC0 = CF(0, -0.9, 0) * ANGLES(RAD(90), RAD(90), 0)
+	local GRIPC1 = CF(0, -SKIN_CONFIG.SwordSize.Y / 3, 0)
+
+	local ANIM_SPEED = SKIN_CONFIG.AnimSpeed or 6.2
+	local CHANGE = 2 / ANIM_SPEED
+	local WALKSPEEDVALUE = 10
+	local SINE = 0
+	local TWITCH = 0
+	local attacking = false
+	local slashToken = 0
+	local holdC0 = GRIPC0 * ANGLES(RAD(-5), 0, 0)
+
+	local function buryPartsUnderground(parts)
+		if not SKIN_CONFIG.HidePartsUnderground or #parts == 0 then return end
+		local depth = SKIN_CONFIG.HideDepth or 300
+		local baseCF = CF(lastAnchorPos.X, lastAnchorPos.Y - depth, lastAnchorPos.Z)
+		local moveList, anchorList = {}, {}
+		for i, p in ipairs(parts) do
+			if p and p.Parent then
+				local offset = CF((i % 5) * 2, -((i // 5) * 2), 0)
+				table.insert(moveList, {["Part"] = p, ["CFrame"] = baseCF * offset})
+				table.insert(anchorList, {["Part"] = p, ["Anchored"] = true})
+			end
+		end
+		if #moveList > 0 then
+			sync({"SyncMove", moveList})
+			sync({"SyncAnchor", anchorList})
+		end
+	end
+
+	local function attachBloodDecal(part)
+		local id = SKIN_CONFIG.BloodDecalId
+		if not id then return end
+		sync({"CreateTextures", {{["Part"] = part, ["TextureType"] = "Decal", ["Face"] = Enum.NormalId.Top}}})
+		sync({"SyncTexture", {{
+			["Part"] = part,
+			["TextureType"] = "Decal",
+			["Face"] = Enum.NormalId.Top,
+			["Texture"] = "rbxassetid://" .. tostring(id),
+			["Transparency"] = 0,
+		}}})
+	end
+
+	local function spawnBloodBlock(originPos, isDeath)
+		if not SKIN_CONFIG.BloodEnabled then return end
+		local params = RaycastParams.new()
+		params.FilterType = Enum.RaycastFilterType.Exclude
+		local ignore = {char}
+		for _, p in ipairs(createdParts) do if p then table.insert(ignore, p) end end
+		for _, p in ipairs(bloodBlockParts) do if p then table.insert(ignore, p) end end
+		params.FilterDescendantsInstances = ignore
+
+		local count = isDeath and 1 or math.max(1, SKIN_CONFIG.BloodSpreadCount or 3)
+		local step = SKIN_CONFIG.BloodSpreadStep or 1.4
+		local baseSize = SKIN_CONFIG.BloodBlockSize or VT(4.4, 0.14, 4.4)
+
+		for i = 1, count do
+			task.spawn(function()
+				local spread = isDeath and VT(0, 0, 0) or VT((i - 1) * step * (MRANDOM() - 0.5) * 2, 0, (i - 1) * step * (MRANDOM() - 0.5) * 2)
+				local hit = workspace:Raycast(originPos + spread + VT(0, 2.5, 0), VT(0, -30, 0), params)
+				local size = isDeath and baseSize or VT(baseSize.X * 0.65, baseSize.Y, baseSize.Z * 0.65)
+				local floorPos = hit and (hit.Position + VT(0, size.Y * 0.5 + 0.02, 0)) or (originPos + spread + VT(0, -0.5, 0))
+				local blockCF = CF(floorPos) * ANGLES(0, RAD(MRANDOM(0, 360)), 0)
+
+				local ok, p = pcall(function()
+					return remote:InvokeServer("CreatePart", "Normal", blockCF, workspace)
+				end)
+				if not ok or not p then return end
+
+				table.insert(bloodBlockParts, p)
+				sync({"SyncResize", {{["Part"] = p, ["CFrame"] = blockCF, ["Size"] = size}}})
+				sync({"SyncColor", {{["Part"] = p, ["Color"] = SKIN_CONFIG.BloodBlockColor or Color3.new(1, 1, 1)}}})
+				sync({"SyncCollision", {{["Part"] = p, ["CanCollide"] = false}}})
+				sync({"SyncMove", {{["Part"] = p, ["CFrame"] = blockCF}}})
+				sync({"SyncAnchor", {{["Part"] = p, ["Anchored"] = true}}})
+				attachBloodDecal(p)
+
+				task.delay(SKIN_CONFIG.BloodBlockLifetime or 15, function()
+					if not p or not p.Parent then return end
+					local idx = table.find(bloodBlockParts, p)
+					if idx then table.remove(bloodBlockParts, idx) end
+					if SKIN_CONFIG.HidePartsUnderground then buryPartsUnderground({p}) end
+					sync({"Remove", {p}})
+				end)
+			end)
+		end
+	end
+
+	local function slashHitCheck()
+		if not isAlive() then return end
+		local center = (root.CFrame * CF(0, 0, -2)).Position
+		local region = workspace:GetPartBoundsInRadius(center, SKIN_CONFIG.KillAuraRadius)
+		local hitModels = {}
+		local hitAny = false
+		for _, p in ipairs(region) do
+			local m = p.Parent
+			if m and m:IsA("Model") and m ~= char and not hitModels[m] then
+				local h = m:FindFirstChildOfClass("Humanoid")
+				local targetHead = m:FindFirstChild("Head")
+				local targetRoot = m:FindFirstChild("Torso") or m:FindFirstChild("UpperTorso") or targetHead
+				if h and h.Health > 0 and targetHead then
+					hitModels[m] = true
+					hitAny = true
+					playSfx(SKIN_CONFIG.HitSoundId, targetRoot, SKIN_CONFIG.HitVolume, SKIN_CONFIG.HitPitch)
+					playSfx(SKIN_CONFIG.SnapSoundId, targetRoot, SKIN_CONFIG.SnapVolume, SKIN_CONFIG.SnapPitch)
+					local bloodOrigin = targetRoot and targetRoot.Position or targetHead.Position
+					spawnBloodBlock(bloodOrigin, false)
+					sync({"Remove", {targetHead}})
+				end
+			end
+		end
+		if hitAny then
+			playSfx(SKIN_CONFIG.HitSoundId, root, SKIN_CONFIG.HitVolume * 0.6, SKIN_CONFIG.HitPitch)
+		end
+	end
+
+	local function triggerSlash()
+		if attacking or not isAlive() then return end
+		attacking = true
+		slashToken = slashToken + 1
+		local myToken = slashToken
+
+		task.spawn(function()
+			local step = 0.06 / ANIM_SPEED
+
+			for _ = 1, 2 do
+				if not isAlive() or slashToken ~= myToken then attacking = false return end
+				rootJoint.C0 = rootJoint.C0:Lerp(ROOTC0 * ANGLES(0, 0, RAD(-10)), 2.2 / ANIM_SPEED)
+				neck.C0 = neck.C0:Lerp(NECKC0 * ANGLES(RAD(-10), RAD(5), 0), 2.2 / ANIM_SPEED)
+				rShoulder.C0 = rShoulder.C0:Lerp(CF(1.5, 0.5, 0) * ANGLES(0, 0, RAD(90)) * ANGLES(RAD(25), RAD(180), 0) * RIGHTSHOULDERC0, 2.8 / ANIM_SPEED)
+				holdC0 = holdC0:Lerp(GRIPC0 * ANGLES(0, 0, RAD(85)), 2.8 / ANIM_SPEED)
+				task.wait(step)
+			end
+
+			if not isAlive() or slashToken ~= myToken then attacking = false return end
+			playSfx(SKIN_CONFIG.SwingSoundId, gSword, SKIN_CONFIG.SwingVolume, SKIN_CONFIG.SwingPitch)
+			for _ = 1, 2 do
+				if not isAlive() or slashToken ~= myToken then attacking = false return end
+				rootJoint.C0 = rootJoint.C0:Lerp(ROOTC0 * ANGLES(0, 0, RAD(10)), 2.2 / ANIM_SPEED)
+				rShoulder.C0 = rShoulder.C0:Lerp(CF(1.1, 0.5, -0.85) * ANGLES(0, 0, RAD(-90)) * RIGHTSHOULDERC0, 1.2 / ANIM_SPEED)
+				holdC0 = holdC0:Lerp(GRIPC0 * ANGLES(0, 0, RAD(85)), 1.2 / ANIM_SPEED)
+				task.wait(step)
+			end
+
+			slashHitCheck()
+			task.wait(step * 2)
+			attacking = false
+		end)
+	end
+
+	local function cleanupOnDeath()
+		if cleanupStarted then return end
+		cleanupStarted = true
+		isDead = true
+		active = false
+		attacking = false
+		slashToken = slashToken + 1
+		if conn then conn:Disconnect(); conn = nil end
+		stopAllSfx()
+
+		task.spawn(function()
+			spawnBloodBlock(lastFootPos, true)
+			if #createdParts > 0 then
+				local batch = table.clone(createdParts)
+				table.clear(createdParts)
+				buryPartsUnderground(batch)
+				if SKIN_CONFIG.RemovePartsOnDeath then
+					sync({"Remove", batch})
+				end
+			end
+		end)
+	end
+
+	hum.Died:Connect(cleanupOnDeath)
+	hum.HealthChanged:Connect(function(hp)
+		if hp <= 0 then cleanupOnDeath() end
+	end)
+
+	local mouse = player:GetMouse()
+	mouse.Button1Down:Connect(function()
+		if isAlive() then triggerSlash() end
+	end)
+
+	local rayParams = RaycastParams.new()
+	rayParams.FilterType = Enum.RaycastFilterType.Exclude
+	rayParams.FilterDescendantsInstances = {char}
+
+	local faceCleanTick = 0
+	local lastSync = 0
+	local syncBusy = false
+	conn = RunService.Heartbeat:Connect(function(dt)
+		if root and root.Parent then
+			lastAnchorPos = root.Position
+			local footY = (lLeg and lLeg.Parent and lLeg.Position.Y) or (root.Position.Y - 3)
+			lastFootPos = VT(root.Position.X, footY, root.Position.Z)
+		end
+		if not isAlive() or not gTorso or not gTorso.Parent then
+			cleanupOnDeath()
+			return
+		end
+
+		faceCleanTick = faceCleanTick + 1
+		if SKIN_CONFIG.ClearExistingFace and faceCleanTick % 30 == 0 then
+			stripExistingFaces()
+		end
+
+		SINE = SINE + CHANGE * (dt * 60)
+		hum.WalkSpeed = 8
+		hum.JumpPower = 50
+
+		local velXZ = (root.AssemblyLinearVelocity * VT(1, 0, 1)).Magnitude
+		local hitFloor = workspace:Raycast(root.Position, VT(0, -(4 + hum.HipHeight), 0), rayParams)
+
+		if not attacking then
+			if hum.Sit then
+				rootJoint.C0 = rootJoint.C0:Lerp(ROOTC0 * CF(0, 0, -0.5), 0.35)
+				rShoulder.C0 = rShoulder.C0:Lerp(CF(1.5, 0.65, 0) * ANGLES(RAD(50), RAD(10), RAD(-45)) * CF(0, -0.25, 0) * RIGHTSHOULDERC0, 0.35)
+				lShoulder.C0 = lShoulder.C0:Lerp(CF(-1.5, 0.65, 0) * ANGLES(RAD(50), RAD(-10), RAD(45)) * CF(0, -0.25, 0) * LEFTSHOULDERC0, 0.35)
+				holdC0 = holdC0:Lerp(GRIPC0 * ANGLES(RAD(-5), 0, 0), 0.35)
+			elseif hitFloor then
+				if velXZ < 1 then
+					rootJoint.C1 = rootJoint.C1:Lerp(ROOTC0, 0.25)
+					rootJoint.C0 = rootJoint.C0:Lerp(ROOTC0 * ANGLES(0, 0, RAD(10)), 0.32)
+					neck.C0 = neck.C0:Lerp(NECKC0 * ANGLES(RAD(-10), RAD(5), 0), 0.32)
+					rShoulder.C0 = rShoulder.C0:Lerp(CF(1.5, 0.5, 0) * ANGLES(RAD(25), RAD(15), 0) * RIGHTSHOULDERC0, 0.32)
+					lShoulder.C0 = lShoulder.C0:Lerp(CF(-1.5, 0.5, 0) * ANGLES(RAD(-10), RAD(-10), 0) * LEFTSHOULDERC0, 0.32)
+					holdC0 = holdC0:Lerp(GRIPC0 * ANGLES(RAD(-5), 0, 0), 0.32)
+				else
+					rootJoint.C1 = rootJoint.C1:Lerp(ROOTC0 * CF(0, 0, -0.015 * COS(SINE / (WALKSPEEDVALUE / 2))), 0.4)
+					rHip.C1 = rHip.C1:Lerp(CF(0.5, 0.875 - 0.3 * SIN(SINE / WALKSPEEDVALUE), -0.3 * COS(SINE / WALKSPEEDVALUE) + 0.2) * ANGLES(0, RAD(90), 0) * ANGLES(0, 0, RAD(35 * COS(SINE / WALKSPEEDVALUE))), 0.38)
+					lHip.C1 = lHip.C1:Lerp(CF(-0.5, 0.875 + 0.3 * SIN(SINE / WALKSPEEDVALUE), 0.3 * COS(SINE / WALKSPEEDVALUE) + 0.2) * ANGLES(0, RAD(-90), 0) * ANGLES(0, 0, RAD(35 * COS(SINE / WALKSPEEDVALUE))), 0.38)
+					holdC0 = holdC0:Lerp(GRIPC0 * ANGLES(0, 0, RAD(5)), 0.32)
+				end
+			else
+				rootJoint.C0 = rootJoint.C0:Lerp(ROOTC0 * ANGLES(RAD(-10), 0, 0), 0.35)
+				holdC0 = holdC0:Lerp(GRIPC0, 0.3)
+			end
+		end
+
+		if TWITCH > 0 then
+			TWITCH = TWITCH - 1
+			neck.C0 = neck.C0 * ANGLES(RAD(MRANDOM(-5, 5)), RAD(MRANDOM(-5, 5)), RAD(MRANDOM(-5, 5)))
+		elseif MRANDOM(1, 25) == 1 then
+			TWITCH = MRANDOM(2, 12)
+		end
+
+		local now = os.clock()
+		if syncBusy or (now - lastSync) < (SKIN_CONFIG.SyncInterval or 0.014) then return end
+		lastSync = now
+		syncBusy = true
+
+		local headCF = head.CFrame
+		local swordCF = rArm.CFrame * holdC0 * GRIPC1:Inverse()
+
+		local moveList = {
+			{["Part"] = gTorso, ["CFrame"] = torso.CFrame},
+			{["Part"] = gHead,  ["CFrame"] = headCF},
+			{["Part"] = gLArm,  ["CFrame"] = lArm.CFrame},
+			{["Part"] = gRArm,  ["CFrame"] = rArm.CFrame},
+			{["Part"] = gRLeg,  ["CFrame"] = rLeg.CFrame},
+			{["Part"] = gLLeg,  ["CFrame"] = lLeg.CFrame},
+			{["Part"] = gSword, ["CFrame"] = swordCF},
+		}
+
+		if SKIN_CONFIG.FaceEnabled and eyeL then
+			local fBase = headCF * CF(SKIN_CONFIG.FaceOffset)
+			table.insert(moveList, {["Part"] = eyeL, ["CFrame"] = fBase * CF(-0.22, 0.14, 0) * ANGLES(0, 0, RAD(-12))})
+			table.insert(moveList, {["Part"] = eyeR, ["CFrame"] = fBase * CF(0.24, 0.18, 0) * ANGLES(0, 0, RAD(8))})
+			table.insert(moveList, {["Part"] = mouthMid, ["CFrame"] = fBase * CF(0.02, -0.18, 0) * ANGLES(0, 0, RAD(5))})
+			table.insert(moveList, {["Part"] = mouthL, ["CFrame"] = fBase * CF(-0.26, -0.12, 0) * ANGLES(0, 0, RAD(26))})
+			table.insert(moveList, {["Part"] = mouthR, ["CFrame"] = fBase * CF(0.30, -0.15, 0) * ANGLES(0, 0, RAD(-22))})
+			local xs = {-0.22, -0.11, 0, 0.11, 0.22}
+			for i, p in ipairs(smileSegs) do
+				local yOff = -0.17 + math.abs(xs[i]) * 0.22
+				table.insert(moveList, {["Part"] = p, ["CFrame"] = fBase * CF(xs[i], yOff, -0.02)})
+			end
+			if decalPart then
+				table.insert(moveList, {["Part"] = decalPart, ["CFrame"] = fBase})
+			end
+		end
+
+		if SKIN_CONFIG.HatEnabled and hatCrown then
+			local hBase = headCF * CF(0.02, 0.56, 0.03) * ANGLES(RAD(-4), 0, RAD(-4))
+			table.insert(moveList, {["Part"] = hatCrown,  ["CFrame"] = hBase})
+			table.insert(moveList, {["Part"] = hatBrim,   ["CFrame"] = hBase * CF(0, -0.18, -0.54) * ANGLES(RAD(8), 0, 0)})
+			table.insert(moveList, {["Part"] = hatButton, ["CFrame"] = hBase * CF(0, 0.22, 0.03)})
+		end
+
+		task.spawn(function()
+			pcall(function() remote:InvokeServer("SyncMove", moveList) end)
+			syncBusy = false
+		end)
+	end)
+end
+
+Script_Goner_F3X_Full()]=]
+	},
 }
 
 local function updateRightListCanvas()
